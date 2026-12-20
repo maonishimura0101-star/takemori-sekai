@@ -164,14 +164,24 @@
   .steps p{font-size:14px;color:#44433f;line-height:1.95;margin-top:6px}
   .note{font-family:var(--gothic);font-size:12.5px;color:var(--sub);letter-spacing:.05em;margin-top:clamp(36px,4vw,56px)}
 
-  /* つくり手 */
-  .maker{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
-  .maker .pic{overflow:hidden}
-  .maker .pic img{width:100%;aspect-ratio:5/4;object-fit:cover}
-  .maker .name{font-size:clamp(26px,3vw,36px);letter-spacing:.2em;margin:4px 0 4px}
-  .maker .role{font-family:var(--gothic);font-size:13px;color:var(--blue);letter-spacing:.14em}
-  .maker .txt p{color:#44433f;margin-top:1.1em}
-  .maker .txt p.q{font-size:clamp(17px,1.7vw,20px);color:var(--ink);line-height:2.1;margin-top:28px;padding-left:1.2em;border-left:2px solid var(--yellow)}
+  /* メンバー */
+  .members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}
+  .member{background:var(--paper);padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column}
+  .member .top{display:flex;align-items:center;gap:20px}
+  .member .mono{width:clamp(68px,7vw,84px);aspect-ratio:1/1;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;
+    font:400 clamp(30px,3.4vw,40px)/1 var(--brush)}
+  .member .rank{display:inline-block;font:600 12.5px/1 var(--gothic);letter-spacing:.12em;background:var(--yellow);color:var(--ink);padding:7px 10px}
+  .member h3{font-size:clamp(24px,2.6vw,30px);letter-spacing:.14em;line-height:1.4;margin-top:10px}
+  .member .real{display:block;font-family:var(--gothic);font-size:13.5px;color:var(--sub);letter-spacing:.06em;margin-top:2px}
+  .member .d{margin-top:20px;color:#44433f;font-size:15px;line-height:2.05}
+  .member .links{margin-top:auto;padding-top:24px;display:grid;gap:10px}
+  .mlink{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;background:#fff;transition:background .3s}
+  .mlink small{display:block;font:400 12.5px/1.5 var(--gothic);color:var(--sub);letter-spacing:.04em}
+  .mlink b{display:block;font:600 15.5px/1.5 var(--gothic);letter-spacing:.06em}
+  .mlink::after{content:"→";font-family:var(--gothic);transition:transform .3s}
+  .mlink:hover{background:var(--yellow)}
+  .mlink:hover::after{transform:translateX(4px)}
+  .mlink:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
   /* アトリエの写真：横に流れる */
   .strip{margin-top:clamp(80px,10vw,130px);overflow:hidden}
@@ -342,7 +352,7 @@
     body{font-size:15px;line-height:2.05}
     .ig-contact .go{margin-left:0;width:100%;flex-direction:column}
     .ig-contact .go .cbtn{width:100%;white-space:nowrap}
-    .about,.maker,.stories-wrap,.yt,.ig{grid-template-columns:minmax(0,1fr)}
+    .about,.members,.stories-wrap,.yt,.ig{grid-template-columns:minmax(0,1fr)}
     .hd-cta{padding:10px 12px;font-size:12.5px}
     .ig-posts{grid-template-columns:minmax(0,1fr)}
     .ig-prof .cbtn{margin-left:0}
@@ -385,7 +395,7 @@
       <ul>
         <li><a href="#about">竹銛とは<small>About</small></a></li>
         <li><a href="#process">できるまで<small>Process</small></a></li>
-        <li><a href="#maker">つくり手<small>Maker</small></a></li>
+        <li><a href="#members">メンバー<small>Members</small></a></li>
         <li><a href="#stories">海の話<small>Stories</small></a></li>
         <li><a href="#media">動画と写真<small>Media</small></a></li>
       </ul>
@@ -399,7 +409,7 @@
   <ul>
     <li><a href="#about"><b>竹銛とは</b><span>竹でつくる銛のこと。</span></a></li>
     <li><a href="#process"><b>できるまで</b><span>竹から銛になるまでの四つの工程。</span></a></li>
-    <li><a href="#maker"><b>つくり手</b><span>セニョール小島と、自宅兼アトリエ。</span></a></li>
+    <li><a href="#members"><b>メンバー</b><span>セニョール小島と、竹銛ライダー。</span></a></li>
     <li><a href="#stories"><b>海の話</b><span>本人から聞いた体験談。</span></a></li>
     <li><a href="#media"><b>動画と写真</b><span>YouTubeとInstagram。</span></a></li>
     <li><a href="#contact"><b>お問い合わせ</b><span>セニョール小島のInstagram。</span></a></li>
@@ -465,23 +475,35 @@
     </div>
   </section>
 
-  <!-- つくり手 -->
-  <section id="maker">
+  <!-- メンバー -->
+  <section id="members">
     <div class="wrap">
-      <div class="ttl fade"><span class="en">Maker</span><h2>つくり手</h2></div>
-      <div class="maker">
-        <div class="pic fade"><img src="img/gallery.jpg" alt="波模様の壁に並ぶ銃と、中央の木彫りの肖像" loading="lazy"></div>
-        <div class="txt fade d1">
-          <span class="role">竹銛づくり・魚突き</span>
-          <h3 class="name">セニョール小島</h3>
-          <p>竹銛世海の銛と銃は、ほとんどがこの人の手づくりです。自宅がそのままアトリエになっていて、居間の壁には、仕上げた銃が波の模様に沿って並んでいます。</p>
-          <p>仲間うちでは「竹銛界のレジェンド」。</p>
-          <p class="q">ここに、本人のひとことが入ります。</p>
-        </div>
+      <div class="ttl fade"><span class="en">Members</span><h2>メンバー</h2><p>竹銛世海を引っぱっている2人です。</p></div>
+      <div class="members">
+        <article class="member fade">
+          <div class="top">
+            <div class="mono" aria-hidden="true">小</div>
+            <div><span class="rank">リーダー</span><h3>セニョール小島</h3><span class="real">竹銛づくり・魚突き</span></div>
+          </div>
+          <p class="d">竹銛世海の銛と銃は、ほとんどがこの人の手づくりです。自宅がそのままアトリエになっていて、居間の壁には仕上げた銃が波の模様に沿って並んでいます。仲間うちでは「竹銛界のレジェンド」。</p>
+          <div class="links">
+            <a class="mlink" id="m-ig" href="#" target="_blank" rel="noopener"><span><small>個人のInstagram（お問い合わせもこちら）</small><b id="m-ig-handle">Instagram</b></span></a>
+          </div>
+        </article>
+        <article class="member fade d1">
+          <div class="top">
+            <div class="mono" aria-hidden="true">古</div>
+            <div><span class="rank">サブリーダー</span><h3>竹銛ライダー</h3><span class="real">古田裕二</span></div>
+          </div>
+          <p class="d">竹銛世海の2番手。「竹銛ライダー」の名前で、竹銛を持って潜り、海の中から魚突きを撮って YouTube に載せています。</p>
+          <div class="links">
+            <a class="mlink" id="m-yt" href="#" target="_blank" rel="noopener"><span><small>古田裕二さんの個人YouTube</small><b>竹銛ライダー</b></span></a>
+          </div>
+        </article>
       </div>
     </div>
     <div class="strip">
-      <div class="strip-head fade"><h3>アトリエの中</h3><p>写真を押すと大きく表示されます。</p></div>
+      <div class="strip-head fade"><h3>セニョール小島のアトリエ</h3><p>写真を押すと大きく表示されます。</p></div>
       <div class="strip-track" id="strip"></div>
     </div>
   </section>
@@ -500,19 +522,19 @@
   <!-- 動画と写真 -->
   <section id="media">
     <div class="wrap">
-      <div class="ttl fade"><span class="en">Media</span><h2>動画と写真</h2><p>竹銛で魚を突くところはYouTubeで、アトリエや海の写真はInstagramで見られます。</p></div>
+      <div class="ttl fade"><span class="en">Media</span><h2>動画と写真</h2><p>竹銛で魚を突くところは竹銛ライダーのYouTubeで、アトリエや海の写真はセニョール小島のInstagramで見られます。</p></div>
 
-      <div class="sub fade"><h3>YouTube「竹銛ライダー」</h3><p>メンバーの古田さんのチャンネル。海の中から撮った、竹銛の魚突きです。</p></div>
+      <div class="sub fade"><h3>竹銛ライダーのYouTube</h3><p>メンバーの古田裕二さん（竹銛ライダー）の個人チャンネルです。海の中から撮った、竹銛の魚突きが見られます。</p></div>
       <div class="yt fade">
         <div class="player" id="player"></div>
         <div>
           <ul class="vids" id="vids"></ul>
           <p class="yt-note" id="yt-note"></p>
-          <a class="more" id="yt-ch" href="#" target="_blank" rel="noopener">チャンネルを見る</a>
+          <a class="more" id="yt-ch" href="#" target="_blank" rel="noopener">竹銛ライダーのチャンネルを見る</a>
         </div>
       </div>
 
-      <div class="sub fade" style="margin-top:clamp(72px,9vw,120px)"><h3>Instagram</h3><p>セニョール小島のアカウント。新しい投稿が、ここに自動で並びます。</p></div>
+      <div class="sub fade" style="margin-top:clamp(72px,9vw,120px)"><h3>セニョール小島のInstagram</h3><p>セニョール小島の個人アカウントです。新しい投稿が、ここに自動で並びます。お問い合わせも、このアカウントのDMで受け付けています。</p></div>
       <div class="fade">
         <div class="ig-prof">
           <div class="av"><img src="img/turtle.jpg" alt="" loading="lazy"></div>
@@ -528,7 +550,7 @@
   <!-- お問い合わせ -->
   <section id="contact" class="contact-sec">
     <div class="wrap">
-      <div class="ttl fade"><span class="en">Contact</span><h2>お問い合わせ</h2><p>セニョール小島のInstagramで受け付けています。</p></div>
+      <div class="ttl fade"><span class="en">Contact</span><h2>お問い合わせ</h2><p>セニョール小島の個人Instagramで受け付けています。</p></div>
       <div class="ig-contact fade">
         <div class="av"><img src="img/turtle.jpg" alt="" loading="lazy"></div>
         <div class="nm"><b>セニョール小島</b><span id="c-handle"></span></div>
@@ -552,7 +574,7 @@
       <ul>
         <li><a href="#about">竹銛とは</a></li>
         <li><a href="#process">できるまで</a></li>
-        <li><a href="#maker">つくり手</a></li>
+        <li><a href="#members">メンバー</a></li>
         <li><a href="#stories">海の話</a></li>
         <li><a href="#contact">お問い合わせ</a></li>
       </ul>
@@ -560,9 +582,9 @@
     <div>
       <h4>Links</h4>
       <ul>
-        <li><a id="ft-yt" href="#media" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a id="ft-yt" href="#media" target="_blank" rel="noopener">竹銛ライダーのYouTube</a></li>
         <li><a id="ft-fb" href="#contact" target="_blank" rel="noopener">Facebookグループ</a></li>
-        <li><a id="ft-ig" href="#media" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a id="ft-ig" href="#media" target="_blank" rel="noopener">セニョール小島のInstagram</a></li>
       </ul>
     </div>
   </div>
@@ -606,6 +628,7 @@
     //  3. どちらも空なら、Instagram のプロフィールの埋め込みを使う
     instagramFeed: '',
     instagramPosts: [],
+    // 古田裕二さん（竹銛ライダー）の個人チャンネル。竹銛世海の公式チャンネルではない
     youtubeChannel: 'https://www.youtube.com/@bamboospearfishing',
     // YouTubeのチャンネルID（UCで始まる）。入れるとチャンネルの新しい動画から順に流れる
     // （チャンネルのページ →「チャンネルの詳細」→「チャンネルを共有」→「チャンネル ID をコピー」で分かる）
@@ -715,6 +738,7 @@
   const ytUrl = safe(SNS.youtubeChannel) || 'https://www.youtube.com/results?search_query=' + encodeURIComponent('竹銛');
   document.getElementById('yt-ch').href = ytUrl;
   document.getElementById('ft-yt').href = ytUrl;
+  document.getElementById('m-yt').href = ytUrl;
 
   // ---- Instagram ----
   const igUser = (SNS.instagramUser || '').replace(/[^A-Za-z0-9._]/g, '');
@@ -724,6 +748,8 @@
   document.getElementById('ig-handle').textContent = '@' + igUser;
   document.getElementById('ig-follow').href = igUrl;
   document.getElementById('ft-ig').href = igUrl;
+  document.getElementById('m-ig').href = igUrl;
+  document.getElementById('m-ig-handle').textContent = '@' + igUser;
   // 投稿のURLとして受け付けるのは instagram.com の /p/ /reel/ だけ
   const postCode = u => { const m = /^https:\/\/(www\.)?instagram\.com\/(p|reel)\/([A-Za-z0-9_-]+)/.exec(String(u)); return m ? m[2] + '/' + m[3] : ''; };
   const tiles = items => '<div class="ig-grid">' + items.map(it =>
@@ -777,7 +803,7 @@
   const navObs = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(a => a.classList.toggle('now', a.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['about', 'process', 'maker', 'stories', 'media', 'contact'].forEach(id => navObs.observe(document.getElementById(id)));
+  ['about', 'process', 'members', 'stories', 'media', 'contact'].forEach(id => navObs.observe(document.getElementById(id)));
 
   // スマホのメニュー
   const btn = document.getElementById('menu-btn');
