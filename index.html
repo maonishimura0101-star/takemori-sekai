@@ -150,20 +150,6 @@
   .points h3{font-size:clamp(18px,1.8vw,21px);margin:20px 0 8px}
   .points p{font-size:14.5px;color:#44433f;line-height:2}
 
-  /* できるまで */
-  .paper{background:var(--paper);margin-top:clamp(100px,14vw,190px);padding-bottom:clamp(100px,14vw,170px)}
-  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);counter-reset:s}
-  .steps li{counter-increment:s}
-  .steps li:nth-child(even){margin-top:clamp(48px,6vw,90px)}
-  .steps .pic{overflow:hidden;aspect-ratio:3/4;background:#ddd}
-  .steps img{width:100%;height:100%;object-fit:cover}
-  .steps .n{display:flex;align-items:center;gap:12px;margin:18px 0 4px;font:400 30px/1 var(--en);color:var(--blue)}
-  .steps .n::before{content:counter(s,decimal-leading-zero)}
-  .steps .n::after{content:"";flex:1;height:1px;background:#c9c6bc}
-  .steps h3{font-size:18px}
-  .steps p{font-size:14px;color:#44433f;line-height:1.95;margin-top:6px}
-  .note{font-family:var(--gothic);font-size:12.5px;color:var(--sub);letter-spacing:.05em;margin-top:clamp(36px,4vw,56px)}
-
   /* メンバー */
   .members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}
   .member{background:var(--paper);padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column}
@@ -362,9 +348,6 @@
     .points li:nth-child(n){margin-top:0}
     .points li:nth-child(even){padding-left:18%}
     .points li:nth-child(odd){padding-right:18%}
-    .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
-    .steps li:nth-child(even){margin-top:48px}
-    .steps p{font-size:13.5px}
     .story summary{grid-template-columns:minmax(0,1fr) auto;padding:22px 0}
     .story .no{grid-column:1/-1}
     .story h3{grid-column:1}
@@ -394,7 +377,6 @@
     <nav aria-label="ページの案内">
       <ul>
         <li><a href="#about">竹銛とは<small>About</small></a></li>
-        <li><a href="#process">できるまで<small>Process</small></a></li>
         <li><a href="#members">メンバー<small>Members</small></a></li>
         <li><a href="#stories">海の話<small>Stories</small></a></li>
         <li><a href="#media">動画と写真<small>Media</small></a></li>
@@ -408,7 +390,6 @@
 <div class="drawer" id="drawer" aria-label="メニュー">
   <ul>
     <li><a href="#about"><b>竹銛とは</b><span>竹でつくる銛のこと。</span></a></li>
-    <li><a href="#process"><b>できるまで</b><span>竹から銛になるまでの四つの工程。</span></a></li>
     <li><a href="#members"><b>メンバー</b><span>セニョール小島と、竹銛ライダー。</span></a></li>
     <li><a href="#stories"><b>海の話</b><span>本人から聞いた体験談。</span></a></li>
     <li><a href="#media"><b>動画と写真</b><span>YouTubeとInstagram。</span></a></li>
@@ -454,24 +435,6 @@
         <li class="fade d2"><div class="pic"><img src="img/turtle.jpg" alt="ウミガメの剥製と、その下の銛" loading="lazy"></div>
           <h3>仲間と、海に出る</h3><p>竹銛で潜る人たちが、Facebookグループ「竹銛世海」に集まっています。</p></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- できるまで -->
-  <section id="process" class="paper">
-    <div class="wrap">
-      <div class="ttl fade"><span class="en">Process</span><h2>竹銛ができるまで</h2><p>一本の竹が銛になるまでを、四つに分けて紹介します。</p></div>
-      <ol class="steps">
-        <li class="fade"><div class="pic"><img src="img/bamboo.jpg" alt="軒下で乾かしている竹" loading="lazy"></div>
-          <span class="n"></span><h3>竹を寝かせる</h3><p>切り出した竹を軒下の棚に並べ、じっくり乾かします。</p></li>
-        <li class="fade d1"><div class="pic"><img src="img/shaft.jpg" alt="細く割った竹ひご" loading="lazy" style="object-position:72% 50%"></div>
-          <span class="n"></span><h3>割って、ひごにする</h3><p>乾いた竹を、細く長いひごに割っていきます。</p></li>
-        <li class="fade d2"><div class="pic"><img src="img/shaft.jpg" alt="ひごを貼り合わせた銛の柄" loading="lazy" style="object-position:22% 50%"></div>
-          <span class="n"></span><h3>貼り合わせて、柄に</h3><p>何枚ものひごを貼り合わせ、まっすぐな一本の柄に仕上げます。</p></li>
-        <li class="fade d3"><div class="pic"><img src="img/guns.jpg" alt="仕上がって銃架に掛けた銃" loading="lazy"></div>
-          <span class="n"></span><h3>仕上げて、海へ</h3><p>銛先やグリップを付けて完成。あとは、海で使うだけです。</p></li>
-      </ol>
-      <p class="note fade">工程の説明は、本人に確認して書き直します。</p>
     </div>
   </section>
 
@@ -573,7 +536,6 @@
       <h4>Contents</h4>
       <ul>
         <li><a href="#about">竹銛とは</a></li>
-        <li><a href="#process">できるまで</a></li>
         <li><a href="#members">メンバー</a></li>
         <li><a href="#stories">海の話</a></li>
         <li><a href="#contact">お問い合わせ</a></li>
@@ -803,7 +765,7 @@
   const navObs = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(a => a.classList.toggle('now', a.getAttribute('href') === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['about', 'process', 'members', 'stories', 'media', 'contact'].forEach(id => navObs.observe(document.getElementById(id)));
+  ['about', 'members', 'stories', 'media', 'contact'].forEach(id => navObs.observe(document.getElementById(id)));
 
   // スマホのメニュー
   const btn = document.getElementById('menu-btn');
