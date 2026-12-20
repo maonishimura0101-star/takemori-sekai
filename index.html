@@ -315,11 +315,87 @@
   .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;font:400 13.5px/1.6 var(--gothic);letter-spacing:.06em;padding:12px 22px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:calc(100vw - 32px)}
   .toast.show{opacity:1}
 
+  /* ---- 表紙のあとも、写真の空気を続ける ----
+     白い地に切り替わると、表紙の雰囲気がそこで途切れる。暗い地に、段ごとに入れ替わる写真を薄く敷いて、
+     下までずっと「写真の中」を読み進める感じにする。最初のロゴの画面だけは白いまま */
+  :root{color-scheme:dark;--d-bg:#151513;--d-ink:#ece9e1;--d-text:#d2cfc5;--d-sub:#a6a399;--d-line:rgba(255,255,255,.16);--d-panel:rgba(21,21,19,.74)}
+  body{background:var(--d-bg);color:var(--d-ink)}
+  .bgfx{position:fixed;inset:0;z-index:-1;background:var(--d-bg);overflow:hidden}
+  .bgfx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.6s ease,transform 8s ease}
+  .bgfx img.on{opacity:1;transform:scale(1)}
+  .bgfx::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(17,17,15,.8),rgba(17,17,15,.88))}
+  /* 表紙の下の端を、次の暗い地へなじませる */
+  .hero::after{background:linear-gradient(to bottom,rgba(0,0,0,.42),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 55%,rgba(21,21,19,.55) 85%,rgba(21,21,19,.92)),linear-gradient(to left,rgba(0,0,0,.4),rgba(0,0,0,0) 40%)}
+
+  header.solid{background:rgba(17,17,15,.9);color:#fff}
+  header.solid nav a:hover small,header.solid nav a.now small{color:var(--yellow)}
+  .hd-cta:hover{background:#fff;color:var(--ink)}
+  .drawer{background:var(--d-bg)}
+  .menu-open header{color:#fff}
+  .drawer span{color:var(--d-sub)}
+
+  .loop{color:rgba(236,233,225,.9)}
+  .loop span i{color:var(--yellow)}
+  .ttl .en{color:#d9d5c9}
+  .ttl p{color:var(--d-text)}
+  .sub h3::before{background:var(--yellow)}
+  .sub p{color:var(--d-sub)}
+
+  .cbtn{background:var(--d-ink);border-color:var(--d-ink);color:var(--ink)}
+  .cbtn:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+  .cbtn.y:hover{background:#fff;border-color:#fff;color:var(--ink)}
+  .cbtn.line{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+  .cbtn.line:hover{background:#fff;border-color:#fff;color:var(--ink)}
+  .more:hover{color:var(--yellow)}
+
+  .about .txt p:not(.lead),.points p{color:var(--d-text)}
+  .stack .b{border-color:var(--d-bg)}
+
+  .member{background:var(--d-panel);border:1px solid var(--d-line)}
+  .member .mono{background:var(--d-ink);color:var(--ink)}
+  .member .real{color:var(--d-sub)}
+  .member .d{color:var(--d-text)}
+  .mlink{background:rgba(255,255,255,.06);border:1px solid var(--d-line)}
+  .mlink small{color:var(--d-sub)}
+  .mlink:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+  .mlink:hover small{color:#4a4943}
+
+  .strip-head p,.strip figcaption{color:var(--d-sub)}
+
+  .stories>li,.stories>li:last-child{border-color:var(--d-line)}
+  .story .no{color:var(--yellow)}
+  .story .gist,.sample{color:var(--d-sub)}
+  .story .open{border-color:rgba(255,255,255,.35)}
+  .story .open::before,.story .open::after{background:var(--d-ink)}
+  .story summary:hover h3{color:var(--yellow)}
+  .story summary:hover .open::before,.story summary:hover .open::after{background:var(--ink)}
+  .story .body{color:var(--d-text)}
+
+  .vids button,.vids a,.vids li:first-child>*{color:var(--d-sub);border-color:var(--d-line)}
+  .vids button:hover,.vids a:hover,.vids .on{color:#fff}
+  .yt-note,.ig-note,.ig-prof .nm span{color:var(--d-sub)}
+  .ig-prof .av{box-shadow:0 0 0 3px var(--d-bg),0 0 0 4.5px var(--yellow)}
+
+  .contact-sec{background:transparent}
+  .ig-contact{background:var(--d-panel);border:1px solid var(--d-line)}
+  .ig-contact .av{box-shadow:0 0 0 3px var(--d-bg),0 0 0 5px var(--yellow)}
+  .ig-contact .nm span{color:var(--d-sub)}
+
+  footer{background:var(--d-bg);border-top:1px solid var(--d-line)}
+  .foot .big small,.foot .about-s,.foot h4,.copy{color:var(--d-sub)}
+  .foot ul a:hover{color:var(--yellow)}
+  .copy a{color:var(--d-ink)}
+
+  .totop{background:var(--d-bg);color:var(--d-ink);box-shadow:0 0 0 1px var(--d-line)}
+  .totop:hover{background:var(--yellow);color:var(--ink)}
+  .toast{background:var(--d-ink);color:var(--ink)}
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .fade{opacity:1;transform:none;transition:none}
     .hero figure,.hero figure img{transition:none}.hero figure img{transform:none}
     .scroll::after,.loop div,.strip-track,.totop .ring{animation:none}
+    .bgfx img{transition:none;transform:none}
     .strip{overflow-x:auto}
     .opening{transition:opacity .6s}.opening.lift{transform:none;opacity:0}
     .op-logo span,.op-sub{animation:none;opacity:1}.op-line{animation:none;transform:none}
@@ -364,6 +440,8 @@
 </style>
 </head>
 <body class="wait">
+
+<div class="bgfx" id="bgfx" aria-hidden="true"></div>
 
 <div class="opening" id="opening" aria-hidden="true">
   <div class="op-logo"><span>竹</span><span>銛</span><span>世</span><span>海</span></div>
@@ -413,7 +491,7 @@
   </div></div>
 
   <!-- 竹銛とは -->
-  <section id="about" style="padding-top:clamp(60px,8vw,110px)">
+  <section id="about" data-bg="img/bamboo.jpg" style="padding-top:clamp(60px,8vw,110px)">
     <div class="wrap">
       <div class="ttl fade"><span class="en">About</span><h2>竹銛とは</h2></div>
       <div class="about">
@@ -439,7 +517,7 @@
   </section>
 
   <!-- メンバー -->
-  <section id="members">
+  <section id="members" data-bg="img/workshop.jpg">
     <div class="wrap">
       <div class="ttl fade"><span class="en">Members</span><h2>メンバー</h2><p>竹銛世海を引っぱっている2人です。</p></div>
       <div class="members">
@@ -472,7 +550,7 @@
   </section>
 
   <!-- 海の話 -->
-  <section id="stories">
+  <section id="stories" data-bg="img/turtle.jpg">
     <div class="wrap stories-wrap">
       <div class="ttl fade"><span class="en">Stories</span><h2>海の話</h2><p>セニョール小島から聞いた、海での体験談。聞いたときの口調のまま、一話ずつ載せていきます。</p></div>
       <div>
@@ -483,7 +561,7 @@
   </section>
 
   <!-- 動画と写真 -->
-  <section id="media">
+  <section id="media" data-bg="img/guns.jpg">
     <div class="wrap">
       <div class="ttl fade"><span class="en">Media</span><h2>動画と写真</h2><p>竹銛で魚を突くところは竹銛ライダーのYouTubeで、アトリエや海の写真はセニョール小島のInstagramで見られます。</p></div>
 
@@ -511,7 +589,7 @@
   </section>
 
   <!-- お問い合わせ -->
-  <section id="contact" class="contact-sec">
+  <section id="contact" class="contact-sec" data-bg="img/gallery.jpg">
     <div class="wrap">
       <div class="ttl fade"><span class="en">Contact</span><h2>お問い合わせ</h2><p>セニョール小島の個人Instagramで受け付けています。</p></div>
       <div class="ig-contact fade">
@@ -658,6 +736,23 @@
     ['click', 'wheel', 'touchmove', 'keydown'].forEach(t =>
       addEventListener(t, () => { if (performance.now() > 900) lift(); }, { passive: true }));
   }
+
+  // 段ごとに、うしろに敷く写真を入れ替える（画面の真ん中に来た段の写真にする）
+  const bgfx = document.getElementById('bgfx');
+  const bgSecs = [...document.querySelectorAll('section[data-bg]')];
+  const bgImgs = {};
+  bgSecs.forEach(sec => {
+    const src = sec.dataset.bg;
+    if (bgImgs[src]) return;
+    const im = document.createElement('img');
+    im.src = src; im.alt = ''; im.decoding = 'async';
+    bgfx.appendChild(im); bgImgs[src] = im;
+  });
+  const showBg = src => Object.entries(bgImgs).forEach(([k, im]) => im.classList.toggle('on', k === src));
+  showBg(bgSecs[0].dataset.bg);
+  const bgObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) showBg(e.target.dataset.bg); }),
+    { rootMargin: '-50% 0px -50% 0px' });
+  bgSecs.forEach(sec => bgObs.observe(sec));
 
   // アトリエの帯：切れ目なく流すため、同じ並びを2回置く
   const strip = document.getElementById('strip');
