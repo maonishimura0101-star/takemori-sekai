@@ -5,24 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 正式公開まで検索エンジンに載せない。公開するときはこの1行を消す -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#22384c">
+<meta name="theme-color" content="#20374b">
 <title>竹銛世海</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Kaisei+Decol:wght@400;500&family=Italiana&display=swap" rel="stylesheet">
 <style>
-  /* 地は藍一色。黄色はお問い合わせのボタンだけ。筆文字はロゴ・表紙のひとこと・見出しだけ。表紙だけは少し凝り、その下は静かにする。
-     飾りを足したくなったら、足さずに写真を大きくする */
+  /* 地は藍と弁柄の二色。境目の大きな曲線は、小島さんの居間の壁の波模様から取った。
+     黄色はお問い合わせのボタンだけ。筆文字はロゴ・表紙・見出し・名前だけ */
   :root{
     color-scheme:dark;
-    --ai:#22384c;
+    --ai:#20374b;
+    --beni:#6b3323;
     --text:#e9e6dd;
-    --sub:#b3bec6;
+    --sub:rgba(233,230,221,.72);
     --line:rgba(233,230,221,.24);
     --yellow:#f0c33c;
     --brush:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif;
     --body:"Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif;
-    --side:max(24px,(100vw - 1080px)/2);
+    --side:max(24px,(100vw - 1180px)/2);
   }
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
   html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
@@ -34,6 +35,7 @@
   ul{list-style:none}
   button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
   h1,h2,h3{font-weight:400}
+  p,summary{word-break:auto-phrase;text-wrap:pretty}
   p+p{margin-top:1.2em}
   :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 
@@ -59,6 +61,7 @@
 
   header{position:fixed;inset:0 0 auto;z-index:20;height:72px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;transition:background .4s}
   header.solid,.menu-open header{background:var(--ai)}
+  body:not(.menu-open) header.solid.on-beni{background:var(--beni)}
   .logo{font:400 23px/1 var(--brush);letter-spacing:.16em;text-decoration:none;white-space:nowrap}
   nav ul{display:flex;gap:34px}
   nav a{font-size:15px;text-decoration:none;white-space:nowrap}
@@ -83,29 +86,46 @@
   .hero-en span+span{transition-delay:.9s}
   .ready .hero h1 span,.ready .hero-en span{clip-path:inset(0 -10% -10% -10%)}
 
-  section{padding:130px var(--side) 0}
-  .row{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start}
-  h2{font:400 30px/1.5 var(--brush);letter-spacing:.1em}
+  section{position:relative;padding:150px var(--side) 0}
+  .beni{background:var(--beni)}
+  .ai{background:var(--ai)}
+  /* 波：次の段の色が、前の段へ大きくせり上がる */
+  .wave{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(130px,27vw,520px);fill:var(--ai);pointer-events:none}
+  .beni>.wave{fill:var(--beni)}
+  .row,.photos{position:relative;z-index:1}
+  .row{display:grid;grid-template-columns:clamp(190px,24vw,330px) minmax(0,1fr);column-gap:24px;align-items:start}
+  h2{font:400 clamp(34px,3.2vw,46px)/1.35 var(--brush);letter-spacing:.08em;margin-top:-.2em}
   h3{font:500 19px/1.7 var(--body)}
   .txt{max-width:36em}
   .small{font-size:14px;color:var(--sub);line-height:1.9}
 
-  .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px;padding-top:90px}
-  .photos .w{grid-column:1/-1}
-  .photos figcaption{font-size:14px;line-height:1.8;color:var(--sub);margin-top:8px}
-  .photos figure:not(.w) img{aspect-ratio:4/3;object-fit:cover}
+  /* 写真：大きさと高さをそろえず、壁に掛けるように置く */
+  .photos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px;padding-top:110px}
+  .photos figcaption{font-size:14px;line-height:1.8;color:var(--sub);margin-top:10px}
+  .photos img{object-fit:cover}
+  .photos figure:nth-child(1){grid-column:3/13;margin-right:calc(var(--side)*-1)}
+  .photos figure:nth-child(1) img{aspect-ratio:1.75}
+  .photos figure:nth-child(2){grid-column:1/6;margin-top:-90px;z-index:1}
+  .photos figure:nth-child(2) img{aspect-ratio:.86}
+  .photos figure:nth-child(3){grid-column:7/12;margin-top:80px}
+  .photos figure:nth-child(3) img{aspect-ratio:1.2}
+  #about{padding-bottom:clamp(180px,31vw,600px)}
 
-  .people{display:grid;gap:52px}
-  .people .role{font-size:14px;color:var(--sub);line-height:1.6}
-  .people h3{font-size:22px;margin-bottom:8px}
-  .people a{display:inline-block;margin-top:10px}
+  .people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px clamp(32px,5vw,72px)}
+  .people .role{line-height:1.6}
+  .people h3{font:400 clamp(27px,2.5vw,36px)/1.45 var(--brush);letter-spacing:.05em;margin-bottom:14px;white-space:nowrap}
+  .people a{display:inline-block;margin-top:14px}
+  #members{padding-top:60px;padding-bottom:clamp(160px,28vw,540px)}
+  #stories{padding-top:60px}
+  #media{padding-bottom:clamp(180px,31vw,600px)}
+  #contact{padding-top:40px;padding-bottom:140px}
 
   .stories{margin-top:32px}
   .stories li{border-top:1px solid var(--line)}
   .stories li:last-child{border-bottom:1px solid var(--line)}
-  .stories summary{cursor:pointer;list-style:none;padding:20px 0;display:flex;justify-content:space-between;gap:20px;font-size:17px;line-height:1.8}
+  .stories summary{cursor:pointer;list-style:none;padding:24px 0;display:flex;justify-content:space-between;gap:20px;font:400 clamp(20px,1.8vw,25px)/1.6 var(--brush);letter-spacing:.06em}
   .stories summary::-webkit-details-marker{display:none}
-  .stories summary::after{content:"読む";flex:none;font-size:14px;line-height:30px;color:var(--sub)}
+  .stories summary::after{content:"読む";flex:none;font:400 14px/2.4 var(--body);color:var(--sub)}
   .stories [open] summary::after{content:"閉じる"}
   .stories summary:hover::after{color:var(--text);text-decoration:underline;text-underline-offset:.4em}
   .stories .b{padding:0 0 28px;max-width:36em}
@@ -128,11 +148,11 @@
   .ig-posts{display:grid;gap:16px}
   .ig-posts iframe{width:100%;height:560px;border:0;background:#fff}
 
-  .handle{font-size:clamp(20px,2.4vw,27px);line-height:1.6;letter-spacing:.02em}
+  .handle{font-size:clamp(23px,3.6vw,48px);line-height:1.6;letter-spacing:.02em}
   .dm{display:inline-block;margin-top:24px;padding:13px 40px;background:var(--yellow);color:#22261f;font-weight:500;text-decoration:none}
   .dm:hover{background:#fff}
 
-  footer{margin-top:150px;padding:36px var(--side) 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:24px 60px;flex-wrap:wrap;font-size:14px;line-height:2}
+  footer{background:var(--beni);padding:36px var(--side) 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:24px 60px;flex-wrap:wrap;font-size:14px;line-height:2}
   footer .logo{line-height:28px}
   footer ul{display:flex;flex-wrap:wrap;gap:0 28px}
   footer .small{width:100%;font-size:13px}
@@ -153,13 +173,19 @@
     .hero figure img{object-position:70% 50%}
     .hero::after{background:linear-gradient(to bottom,rgba(10,8,5,.5),rgba(10,8,5,0) 24%,rgba(10,8,5,0) 48%,rgba(10,8,5,.6)),linear-gradient(to left,rgba(10,8,5,.5),rgba(10,8,5,0) 60%)}
     section{padding-top:96px}
+    #members,#stories{padding-top:40px}
     .row{display:block}
-    h2{font-size:28px;margin-bottom:22px}
-    .photos{gap:28px 12px;padding-top:64px}
-    .photos .w{margin:0 -24px}
-    .photos .w figcaption{padding:0 24px}
+    h2{font-size:34px;margin-bottom:24px}
+    .photos{column-gap:14px;padding-top:64px}
+    .photos figure:nth-child(1){grid-column:1/13;margin:0 -24px}
+    .photos figure:nth-child(1) img{aspect-ratio:1.3}
+    .photos figure:nth-child(1) figcaption{padding:0 24px}
+    .photos figure:nth-child(2){grid-column:1/9;margin:34px 0 0 -24px}
+    .photos figure:nth-child(2) figcaption{padding-left:24px}
+    .photos figure:nth-child(3){grid-column:4/13;margin-top:34px;margin-right:-24px}
     .photos figcaption{font-size:13px}
-    footer{margin-top:110px}
+    .people{grid-template-columns:minmax(0,1fr)}
+    .people h3{font-size:30px}
     footer ul{display:block}
   }
   /* 横に倒したスマホなど、背の低い画面 */
@@ -206,7 +232,7 @@
     <div class="hero-en" aria-hidden="true"><span>Bamboo</span><span>Spearfishing</span></div>
   </div>
 
-  <section id="about">
+  <section id="about" class="ai">
     <div class="row fade">
       <h2>竹銛とは</h2>
       <div class="txt">
@@ -218,10 +244,11 @@
     <div class="photos" id="photos"></div>
   </section>
 
-  <section id="members">
+  <section id="members" class="beni">
+    <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320V292C150 300 300 296 430 262C560 228 604 158 720 122C822 90 906 118 1010 92C1140 60 1236 -6 1440 6V320Z"/></svg>
     <div class="row fade">
       <h2>メンバー</h2>
-      <div class="people txt">
+      <div class="people">
         <div>
           <p class="role">大将</p>
           <h3>セニョール小島</h3>
@@ -230,15 +257,16 @@
         </div>
         <div>
           <p class="role">リーダー</p>
-          <h3>竹銛ライダー（古田裕二）</h3>
-          <p>竹銛を持って潜り、魚突きの様子を海の中から撮っています。</p>
+          <h3>竹銛ライダー</h3>
+          <p>本名は古田裕二。竹銛を持って潜り、魚突きの様子を海の中から撮っています。</p>
           <a id="m-yt" href="#" target="_blank" rel="noopener">YouTube</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="stories">
+  <section id="stories" class="ai">
+    <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320V10C110 -4 214 18 300 74C392 134 470 168 610 166C742 164 806 150 900 196C1000 246 1130 300 1440 288V320Z"/></svg>
     <div class="row fade">
       <h2>海の話</h2>
       <div>
@@ -249,7 +277,7 @@
     </div>
   </section>
 
-  <section id="media">
+  <section id="media" class="ai">
     <div class="row fade">
       <h2>動画と写真</h2>
       <div>
@@ -267,7 +295,8 @@
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="beni">
+    <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320V206C120 236 236 306 420 296C640 284 700 186 806 118C912 50 1010 74 1120 60C1236 45 1330 12 1440 4V320Z"/></svg>
     <div class="row fade">
       <h2>お問い合わせ</h2>
       <div>
@@ -318,12 +347,11 @@
     { title: 'いちばん大きかった魚', body: ['ここに二つ目の話が入ります。'] },
     { title: '獲れなかった日', body: ['ここに三つ目の話が入ります。'] },
   ];
-  // ---- アトリエの写真。[ファイル, 説明]。3枚で一組（1枚目が横いっぱい、あとの2枚は半分ずつ） ----
+  // ---- アトリエの写真。[ファイル, 説明]。3枚（1枚目がいちばん大きい） ----
   const PHOTOS = [
     ['img/turtle.jpg', 'ウミガメの剥製と、その下の銛。'],
     ['img/bamboo.jpg', '軒下に寝かせた竹。'],
     ['img/shaft.jpg', '仕上がった柄と、貼り合わせる前の竹ひご。'],
-    ['img/rack.jpg', '作業部屋。'],
   ];
 
   const $ = id => document.getElementById(id);
@@ -361,8 +389,8 @@
       addEventListener(t, () => { if (performance.now() > 900) lift(); }, { passive: true }));
   }
 
-  $('photos').innerHTML = PHOTOS.map(([src, cap], i) =>
-    '<figure class="fade' + (i % 3 ? '' : ' w') + '"><img src="' + esc(src) + '" alt="' + esc(cap) + '"><figcaption>' + esc(cap) + '</figcaption></figure>').join('');
+  $('photos').innerHTML = PHOTOS.map(([src, cap]) =>
+    '<figure class="fade"><img src="' + esc(src) + '" alt="' + esc(cap) + '"><figcaption>' + esc(cap) + '</figcaption></figure>').join('');
 
   $('stories-list').innerHTML = STORIES.map(st =>
     '<li><details><summary>' + esc(st.title) + '</summary><div class="b">' + st.body.map(t => '<p>' + esc(t) + '</p>').join('') + '</div></details></li>').join('');
@@ -441,6 +469,12 @@
 
   // 表紙を過ぎたら、上のバーに地の色を敷く
   new IntersectionObserver(([e]) => $('hd').classList.toggle('solid', !e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe($('top'));
+
+  // バーの色も、いまいる段の色にそろえる
+  const secObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) $('hd').classList.toggle('on-beni', e.target.classList.contains('beni'));
+  }), { rootMargin: '-40px 0px -95% 0px' });
+  document.querySelectorAll('main > *').forEach(el => secObs.observe(el));
 
   // スマホのメニュー
   const btn = $('menu-btn');
