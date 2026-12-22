@@ -9,9 +9,9 @@
 <title>竹銛世海</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Kaisei+Decol:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Kaisei+Decol:wght@400;500&family=Italiana&display=swap" rel="stylesheet">
 <style>
-  /* 地は藍一色。黄色はお問い合わせのボタンだけ。筆文字はロゴ・表紙のひとこと・見出しだけ。
+  /* 地は藍一色。黄色はお問い合わせのボタンだけ。筆文字はロゴ・表紙のひとこと・見出しだけ。表紙だけは少し凝り、その下は静かにする。
      飾りを足したくなったら、足さずに写真を大きくする */
   :root{
     color-scheme:dark;
@@ -37,12 +37,25 @@
   p+p{margin-top:1.2em}
   :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 
-  /* 最初の一回だけ、ロゴだけの画面。少し待って、上へ抜ける */
-  .opening{position:fixed;inset:0;z-index:50;background:var(--ai);display:grid;place-items:center;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
-  .opening b{font:400 44px/1 var(--brush);letter-spacing:.3em;writing-mode:vertical-rl;animation:appear 1.4s ease both}
-  .opening.lift{transform:translateY(-100%)}
+  /* 最初の一回だけ、ロゴだけの画面。竹を割るように真ん中に筋が入り、左右が順に上がる */
+  .opening{position:fixed;inset:0;z-index:50}
   .opening.gone{display:none}
-  @keyframes appear{from{opacity:0}}
+  .op-half{position:absolute;top:0;bottom:0;width:50.05%;overflow:hidden;background:#f5f2ea;color:#20201c;transition:transform 1.5s cubic-bezier(.8,0,.16,1)}
+  .op-half:nth-child(1){left:0}
+  .op-half:nth-child(2){right:0;transition-delay:.14s}
+  .op-in{position:absolute;top:0;bottom:0;width:100vw;display:grid;place-items:center}
+  .op-half:nth-child(1) .op-in{left:0}
+  .op-half:nth-child(2) .op-in{right:0}
+  .op-logo{writing-mode:vertical-rl;font:400 min(15vh,112px)/1 var(--brush);letter-spacing:.16em;margin-bottom:-.16em}
+  .op-logo span{display:inline-block;animation:ink 1.3s ease both}
+  .op-logo span:nth-child(2){animation-delay:.22s}
+  .op-logo span:nth-child(3){animation-delay:.44s}
+  .op-logo span:nth-child(4){animation-delay:.66s}
+  .op-cut{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:#20201c;transform:scaleY(0);transform-origin:top;animation:cut .6s cubic-bezier(.7,0,.2,1) 2.35s forwards}
+  .lift .op-half{transform:translateY(-101%)}
+  .lift .op-cut{opacity:0}
+  @keyframes ink{from{opacity:0;filter:blur(7px)}}
+  @keyframes cut{to{transform:none}}
 
   header{position:fixed;inset:0 0 auto;z-index:20;height:72px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;transition:background .4s}
   header.solid,.menu-open header{background:var(--ai)}
@@ -52,12 +65,23 @@
   nav a:hover{text-decoration:underline}
   .menu-btn{display:none;padding:10px 0;font-size:15px}
 
-  .hero{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden}
-  .hero img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity 2.5s}
-  .hero img.on{opacity:1}
-  .hero::after{content:"";position:absolute;inset:0;background:rgba(20,18,14,.36)}
-  .hero h1{position:absolute;z-index:1;right:13vw;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;white-space:nowrap;
-    font:400 clamp(24px,2.5vw,36px)/2.1 var(--brush);letter-spacing:.2em;color:#fff;text-shadow:0 0 16px rgba(20,18,14,.6)}
+  /* 表紙 */
+  .hero{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;color:#fff;background:#15110c}
+  .hero figure{position:absolute;inset:0;opacity:0;transition:opacity 2.6s ease}
+  .hero figure.on{opacity:1}
+  .hero figure img{height:100%;object-fit:cover;transform:scale(1.12);transition:transform 10s cubic-bezier(.2,.5,.3,1)}
+  .ready .hero figure.on img{transform:none}
+  .hero::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(to bottom,rgba(10,8,5,.5),rgba(10,8,5,0) 26%,rgba(10,8,5,0) 48%,rgba(10,8,5,.5)),
+    linear-gradient(to right,rgba(10,8,5,.5),rgba(10,8,5,0) 46%)}
+  .hero h1{position:absolute;z-index:1;left:clamp(176px,14vw,270px);top:clamp(112px,17vh,190px);writing-mode:vertical-rl;white-space:nowrap;
+    font:400 clamp(25px,min(3.3vw,5.6vh),58px)/1.95 var(--brush);letter-spacing:.2em;text-shadow:0 0 34px rgba(10,8,5,.65)}
+  .hero-en{position:absolute;z-index:1;right:clamp(24px,3.4vw,56px);bottom:clamp(44px,8vh,84px);text-align:right;font:400 clamp(50px,min(9.6vw,18vh),168px)/.88 "Italiana","Times New Roman",serif;letter-spacing:0;text-shadow:0 0 60px rgba(10,8,5,.45)}
+  .hero h1 span,.hero-en span{display:block;clip-path:inset(0 0 100% 0);transition:clip-path 1.9s cubic-bezier(.6,0,.2,1)}
+  .hero h1 span+span{margin-top:2.2em;transition-delay:.45s}
+  .hero-en span{clip-path:inset(0 100% 0 0);transition-delay:.7s;padding:.05em 0}
+  .hero-en span+span{transition-delay:.9s}
+  .ready .hero h1 span,.ready .hero-en span{clip-path:inset(0 -10% -10% -10%)}
 
   section{padding:130px var(--side) 0}
   .row{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start}
@@ -123,7 +147,11 @@
     .menu-open nav{visibility:visible;opacity:1}
     nav ul{display:grid;gap:18px}
     nav a{font-size:19px}
-    .hero h1{right:28px;font-size:clamp(20px,3.6vh,28px)}
+    .hero h1{left:auto;right:26px;top:104px;font-size:clamp(20px,min(7vw,3.9vh),38px)}
+    .hero h1 span+span{margin-top:1.8em}
+    .hero-en{right:auto;left:20px;bottom:36px;text-align:left;font-size:clamp(46px,16.4vw,112px)}
+    .hero figure img{object-position:70% 50%}
+    .hero::after{background:linear-gradient(to bottom,rgba(10,8,5,.5),rgba(10,8,5,0) 24%,rgba(10,8,5,0) 48%,rgba(10,8,5,.6)),linear-gradient(to left,rgba(10,8,5,.5),rgba(10,8,5,0) 60%)}
     section{padding-top:96px}
     .row{display:block}
     h2{font-size:28px;margin-bottom:22px}
@@ -134,16 +162,26 @@
     footer{margin-top:110px}
     footer ul{display:block}
   }
+  /* 横に倒したスマホなど、背の低い画面 */
+  @media (max-height:520px){
+    .hero{min-height:0}
+    .hero h1{top:74px;font-size:min(5.6vh,22px)}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .fade{opacity:1;transition:none}
-    .opening{transition:none}.opening b{animation:none}
+    .op-half{transition:none}.op-logo span{animation:none}.op-cut{display:none}
+    .hero figure,.hero figure img,.hero h1 span,.hero-en span{transition:none}
   }
 </style>
 </head>
 <body class="wait">
 
-<div class="opening" id="opening" aria-hidden="true"><b>竹銛世海</b></div>
+<div class="opening" id="opening" aria-hidden="true">
+  <div class="op-half"><div class="op-in"><div class="op-logo"><span>竹</span><span>銛</span><span>世</span><span>海</span></div></div></div>
+  <div class="op-half"><div class="op-in"><div class="op-logo"><span>竹</span><span>銛</span><span>世</span><span>海</span></div></div></div>
+  <i class="op-cut"></i>
+</div>
 
 <header id="hd">
   <a class="logo" href="#top">竹銛世海</a>
@@ -161,10 +199,11 @@
 
 <main>
   <div class="hero" id="top">
-    <img class="on" src="img/wall.jpg" alt="手づくりの銃が並ぶ居間の壁">
-    <img src="img/guns.jpg" alt="">
-    <img src="img/bamboo.jpg" alt="">
-    <h1>竹で銛をつくり、<br>その銛で、海に潜る。</h1>
+    <figure class="on"><img src="img/hero-guns.jpg" alt="窓辺の銃架に掛けた竹の銃"></figure>
+    <figure><img src="img/hero-wall.jpg" alt=""></figure>
+    <figure><img src="img/hero-bamboo.jpg" alt=""></figure>
+    <h1><span>竹で銛をつくり、</span><span>その銛で、海に潜る。</span></h1>
+    <div class="hero-en" aria-hidden="true"><span>Bamboo</span><span>Spearfishing</span></div>
   </div>
 
   <section id="about">
@@ -281,10 +320,10 @@
   ];
   // ---- アトリエの写真。[ファイル, 説明]。3枚で一組（1枚目が横いっぱい、あとの2枚は半分ずつ） ----
   const PHOTOS = [
-    ['img/guns.jpg', '窓辺の銃架。'],
+    ['img/turtle.jpg', 'ウミガメの剥製と、その下の銛。'],
     ['img/bamboo.jpg', '軒下に寝かせた竹。'],
     ['img/shaft.jpg', '仕上がった柄と、貼り合わせる前の竹ひご。'],
-    ['img/turtle.jpg', 'ウミガメの剥製と、その下の銛。'],
+    ['img/rack.jpg', '作業部屋。'],
   ];
 
   const $ = id => document.getElementById(id);
@@ -295,7 +334,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 表紙の写真を、ゆっくり入れ替える
-  const slides = [...document.querySelectorAll('.hero img')];
+  const slides = [...document.querySelectorAll('.hero figure')];
   let cur = 0;
   if (!still) setInterval(() => {
     slides[cur].classList.remove('on');
@@ -310,13 +349,13 @@
   let lifted = false;
   const lift = () => {
     if (lifted) return; lifted = true;
-    document.body.classList.remove('wait');
     op.classList.add('lift');
-    setTimeout(() => op.classList.add('gone'), 1300);
+    setTimeout(() => { document.body.classList.remove('wait'); document.body.classList.add('ready'); }, still ? 0 : 350);
+    setTimeout(() => op.classList.add('gone'), still ? 0 : 1800);
   };
   if (seen) { lift(); op.classList.add('gone'); }
   else {
-    setTimeout(lift, 2400);
+    setTimeout(lift, still ? 1200 : 3050);
     // 待ちきれない人は、押すかスクロールで先へ
     ['click', 'wheel', 'touchmove', 'keydown'].forEach(t =>
       addEventListener(t, () => { if (performance.now() > 900) lift(); }, { passive: true }));
@@ -376,7 +415,7 @@
   const igProfile = () => { igFeed.innerHTML = '<iframe class="ig-frame" src="' + esc(igUrl) + 'embed/" title="セニョール小島のInstagram" loading="lazy"></iframe>'; };
   const codes = SNS.instagramPosts.map(postCode).filter(Boolean).slice(0, 6);
   if (framed) {
-    igFeed.innerHTML = tiles(['wall', 'turtle', 'rack'].map(n => ({ href: igUrl, img: 'img/' + n + '.jpg' })));
+    igFeed.innerHTML = tiles(['hero-wall', 'turtle', 'rack'].map(n => ({ href: igUrl, img: 'img/' + n + '.jpg' })));
     $('ig-note').hidden = false;
     $('ig-note').textContent = 'このプレビュー画面ではInstagramを読み込めないため、見本の写真を並べています。';
   } else if (safe(SNS.instagramFeed)) {
