@@ -2,652 +2,270 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 正式公開まで検索エンジンに載せない。公開するときはこの1行を消す -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a1a24">
-<meta name="description" content="竹で銛をつくり、その銛で海に潜る。竹銛世海のホームページ。">
+<meta name="theme-color" content="#22384c">
 <title>竹銛世海</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Kaisei+Decol:wght@400;500;700&family=Klee+One:wght@400;600&family=Italiana&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero-guns.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Kaisei+Decol:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* 流れ：アトリエ（表紙）→ 水面が上がってきて海へ潜る → だんだん深くなる → 最後にアトリエへ戻ってくる（お問い合わせ）
-     色は、海の藍と、ブイに巻いたテープの黄色だけ。あとは写真の木と竹の色にまかせる */
+  /* 地は藍一色。黄色はお問い合わせのボタンだけ。筆文字はロゴ・表紙のひとこと・見出しだけ。
+     飾りを足したくなったら、足さずに写真を大きくする */
   :root{
     color-scheme:dark;
-    --sea:#0a1a24;
-    --deep:#07121a;
-    --ink:#20201c;
-    --white:#f1ede3;
-    --text:#d5d6d0;
-    --sub:#9fadb1;
-    --line:rgba(214,226,228,.2);
-    --yellow:#f2c230;
-    --paper:#f5f2ea;
-    /* 書体：ロゴと見出しは筆文字、本文は飾りのある明朝、説明やボタンは鉛筆書きのような手書き体 */
+    --ai:#22384c;
+    --text:#e9e6dd;
+    --sub:#b3bec6;
+    --line:rgba(233,230,221,.24);
+    --yellow:#f0c33c;
     --brush:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif;
-    --mincho:"Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif;
-    --hand:"Klee One","Hiragino Sans","Yu Gothic",sans-serif;
-    --en:"Italiana","Times New Roman",serif;
-    --en-s:"Marcellus","Times New Roman",serif;
-    /* 左右の余白。1560pxより広い画面では、中身を広げずに余白のほうを広げる */
-    --side:max(clamp(22px,5vw,88px),(100vw - 1560px)/2);
-    --slow:cubic-bezier(.19,.8,.22,1);
-    /* リンクの矢印は、銛先の形 */
-    --tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Cpath d='M16 4.5 6.5 1.6 8 4 0 4v1h8L6.5 7.4z'/%3E%3C/svg%3E");
+    --body:"Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif;
+    --side:max(24px,(100vw - 1080px)/2);
   }
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--sea)}
-  body{font:clamp(16px,.5vw + 8.8px,18.5px)/2.2 var(--mincho);color:var(--text);letter-spacing:.07em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+  body{font:16px/2.1 var(--body);letter-spacing:.05em;color:var(--text);background:var(--ai);overflow-x:clip}
   body.wait{overflow:hidden}
-  img{display:block;max-width:100%}
-  a{color:inherit;text-decoration:none}
-  button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
-  h1,h2,h3{font-weight:400;word-break:auto-phrase}
+  img{display:block;width:100%;height:auto}
+  a{color:inherit;text-underline-offset:.4em;text-decoration-thickness:1px;text-decoration-color:var(--sub)}
+  a:hover{text-decoration-color:currentColor}
   ul{list-style:none}
-  ::selection{background:var(--yellow);color:var(--ink)}
-  :focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+  button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+  h1,h2,h3{font-weight:400}
+  p+p{margin-top:1.2em}
+  :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 
-  /* ---- 最初の一回だけ：ロゴだけの画面。竹を割るように真ん中に筋が入り、左右が順に上がる ---- */
-  .opening{position:fixed;inset:0;z-index:100}
+  /* 最初の一回だけ、ロゴだけの画面。少し待って、上へ抜ける */
+  .opening{position:fixed;inset:0;z-index:50;background:var(--ai);display:grid;place-items:center;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
+  .opening b{font:400 44px/1 var(--brush);letter-spacing:.3em;writing-mode:vertical-rl;animation:appear 1.4s ease both}
+  .opening.lift{transform:translateY(-100%)}
   .opening.gone{display:none}
-  .op-half{position:absolute;top:0;bottom:0;width:50.05%;overflow:hidden;background:var(--paper);color:var(--ink);transition:transform 1.5s cubic-bezier(.8,0,.16,1)}
-  .op-half:nth-child(1){left:0}
-  .op-half:nth-child(2){right:0;transition-delay:.14s}
-  .op-in{position:absolute;top:0;bottom:0;width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .op-half:nth-child(1) .op-in{left:0}
-  .op-half:nth-child(2) .op-in{right:0}
-  .op-logo{writing-mode:vertical-rl;font:400 min(15vh,112px)/1 var(--brush);letter-spacing:.16em;margin-bottom:-.16em}
-  .op-logo span{display:inline-block;opacity:0;animation:ink 1.3s ease forwards}
-  .op-logo span:nth-child(2){animation-delay:.22s}
-  .op-logo span:nth-child(3){animation-delay:.44s}
-  .op-logo span:nth-child(4){animation-delay:.66s}
-  .op-cut{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:var(--ink);transform:scaleY(0);transform-origin:top;animation:cut .6s cubic-bezier(.7,0,.2,1) 2.35s forwards;transition:opacity .2s}
-  .lift .op-half{transform:translateY(-101%)}
-  .lift .op-cut{opacity:0}
-  @keyframes ink{from{opacity:0;filter:blur(7px)}to{opacity:1;filter:none}}
-  @keyframes cut{to{transform:none}}
+  @keyframes appear{from{opacity:0}}
 
-  /* ---- うしろに固定した2枚：アトリエの写真と、その上に上がってくる海 ---- */
-  .stage,.sea{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh}
-  .stage{z-index:0;overflow:hidden;background:#15110c}
-  .stage figure{position:absolute;inset:0;opacity:0;transition:opacity 2.6s ease}
-  .stage figure.on{opacity:1}
-  .stage img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 10s cubic-bezier(.2,.5,.3,1)}
-  .ready .stage figure.on img{transform:scale(1)}
-  .stage::after{content:"";position:absolute;inset:0;background:
-    linear-gradient(to bottom,rgba(10,8,5,.5),rgba(10,8,5,0) 26%,rgba(10,8,5,0) 48%,rgba(10,8,5,.62)),
-    linear-gradient(to right,rgba(10,8,5,.5),rgba(10,8,5,0) 46%)}
-  .sea{z-index:1;pointer-events:none}
-  .no-gl .sea{background:linear-gradient(#11394a,#0a1a24 60%,#07121a);transform:translateY(calc(100% - var(--lv,0)*100%))}
-  main,footer{position:relative;z-index:2}
+  header{position:fixed;inset:0 0 auto;z-index:20;height:72px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;transition:background .4s}
+  header.solid,.menu-open header{background:var(--ai)}
+  .logo{font:400 23px/1 var(--brush);letter-spacing:.16em;text-decoration:none;white-space:nowrap}
+  nav ul{display:flex;gap:34px}
+  nav a{font-size:15px;text-decoration:none;white-space:nowrap}
+  nav a:hover{text-decoration:underline}
+  .menu-btn{display:none;padding:10px 0;font-size:15px}
 
-  /* ---- 上のバー ---- */
-  header{position:fixed;top:0;left:0;right:0;z-index:30;height:88px;display:flex;align-items:center;justify-content:space-between;
-    padding:0 var(--side);padding:0 clamp(22px,3.4vw,56px);color:var(--white)}
-  header::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s;
-    background:linear-gradient(rgba(8,22,31,.94) 30%,rgba(8,22,31,.7) 62%,rgba(8,22,31,0))}
-  header.solid::before{opacity:1}
-  .logo{font:400 25px/1 var(--brush);letter-spacing:.2em;white-space:nowrap}
-  .hd-right{display:flex;align-items:center;gap:clamp(20px,2.8vw,44px)}
-  nav ul{display:flex;gap:clamp(20px,2.6vw,42px)}
-  nav a{display:block;font-size:14.5px;line-height:1;letter-spacing:.14em;padding:12px 0;background:linear-gradient(var(--yellow),var(--yellow)) no-repeat 0 100%/0 2px;transition:background-size .5s var(--slow)}
-  nav a:hover,nav a.now{background-size:calc(100% - .14em) 2px}
-  .hd-cta{padding:15px 22px;background:var(--yellow);color:var(--ink);font:600 14px/1 var(--hand);letter-spacing:.1em;white-space:nowrap;transition:background .3s}
-  .hd-cta:hover{background:#fff}
-  .menu-btn{display:none;width:48px;height:48px;margin-right:-11px;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-  .menu-btn i{display:block;width:28px;height:1.5px;background:currentColor;transition:transform .4s var(--slow)}
-  .menu-open .menu-btn i:nth-child(1){transform:translateY(4.75px) rotate(24deg)}
-  .menu-open .menu-btn i:nth-child(2){transform:translateY(-4.75px) rotate(-24deg)}
-  .drawer{position:fixed;inset:0;z-index:25;background:var(--sea);display:flex;align-items:center;padding:90px 30px 40px;overflow:auto;
-    clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .8s cubic-bezier(.76,0,.2,1),visibility .8s}
-  .menu-open .drawer{clip-path:inset(0);visibility:visible}
-  .menu-open header::before{opacity:0}
-  .drawer ul{display:grid;gap:min(3.6vh,28px)}
-  .drawer a{font:400 clamp(26px,8vw,36px)/1.3 var(--brush);letter-spacing:.12em;color:var(--white)}
+  .hero{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden}
+  .hero img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity 2.5s}
+  .hero img.on{opacity:1}
+  .hero::after{content:"";position:absolute;inset:0;background:rgba(20,18,14,.36)}
+  .hero h1{position:absolute;z-index:1;right:13vw;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;white-space:nowrap;
+    font:400 clamp(24px,2.5vw,36px)/2.1 var(--brush);letter-spacing:.2em;color:#fff;text-shadow:0 0 16px rgba(20,18,14,.6)}
 
-  /* ---- 表紙 ---- */
-  .hero{position:relative;height:100vh;height:100svh;min-height:540px;color:#fff}
-  .catch{position:absolute;left:clamp(176px,14vw,270px);top:clamp(112px,17vh,190px);writing-mode:vertical-rl;white-space:nowrap;
-    font:400 clamp(25px,min(3.3vw,5.6vh),58px)/1.95 var(--brush);letter-spacing:.2em;text-shadow:0 0 34px rgba(10,8,5,.65)}
-  .catch span{display:block}
-  .catch span+span{margin-top:2.2em}
-  .catch span,.hero-en span{clip-path:inset(0 0 100% 0);transition:clip-path 1.9s cubic-bezier(.6,0,.2,1)}
-  .catch span+span{transition-delay:.45s}
-  .hero-en{position:absolute;right:clamp(22px,3.4vw,56px);bottom:clamp(76px,12vh,120px);text-align:right;font:400 clamp(50px,min(9.6vw,18vh),168px)/.88 var(--en);letter-spacing:0;text-shadow:0 0 60px rgba(10,8,5,.45)}
-  .hero-en span{display:block;clip-path:inset(0 100% 0 0);transition-delay:.7s;padding:.05em 0}
-  .hero-en span+span{transition-delay:.9s}
-  .ready .catch span,.ready .hero-en span{clip-path:inset(0 -10% -10% -10%)}
+  section{padding:130px var(--side) 0}
+  .row{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start}
+  h2{font:400 30px/1.5 var(--brush);letter-spacing:.1em}
+  h3{font:500 19px/1.7 var(--body)}
+  .txt{max-width:36em}
+  .small{font-size:14px;color:var(--sub);line-height:1.9}
 
-  /* ---- 潜る：本物の銛が、上から海へ沈んでいく ---- */
-  .dive{height:290vh}
-  .dive-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-  .spear-v{position:absolute;left:50%;top:0;height:min(118vh,1436px);aspect-ratio:54/1436;margin-left:-20px;transform:translateY(-120%);will-change:transform;filter:drop-shadow(0 0 26px rgba(150,205,220,.16))}
-  .spear-v i{position:absolute;left:50%;top:50%;width:min(118vh,1436px);aspect-ratio:1436/54;transform:translate(-50%,-50%) rotate(90deg);background:url(img/spear.webp) center/100% 100% no-repeat}
-  .lead{position:absolute;right:clamp(40px,13vw,270px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;white-space:nowrap;color:var(--white);
-    font:400 clamp(22px,min(3vw,4.1vh),50px)/2.15 var(--brush);letter-spacing:.14em}
-  .lead span{opacity:.1}
-  .lead br+span{margin-top:0}
-  .dive .say{position:absolute;left:clamp(40px,11vw,230px);bottom:clamp(70px,15vh,170px);width:min(30vw,25em);line-height:2.3;opacity:0}
+  .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px;padding-top:90px}
+  .photos .w{grid-column:1/-1}
+  .photos figcaption{font-size:14px;line-height:1.8;color:var(--sub);margin-top:8px}
+  .photos figure:not(.w) img{aspect-ratio:4/3;object-fit:cover}
 
-  /* ---- 段の組み方：左に縦書きの大きな題。読んでいるあいだ、題はそこに留まる ---- */
-  .sec{position:relative;display:grid;grid-template-columns:clamp(120px,15vw,250px) minmax(0,1fr);padding:clamp(130px,17vw,260px) var(--side) 0;scroll-margin-top:0}
-  .sec>.h{position:sticky;top:clamp(104px,15vh,160px);align-self:start;color:var(--white)}
-  .h h2{writing-mode:vertical-rl;white-space:nowrap;font:400 clamp(46px,min(5.6vw,11vh),98px)/1 var(--brush);letter-spacing:.1em;margin-left:-.06em}
-  .h h2::before{content:"";display:inline-block;inline-size:44px;block-size:3px;background:var(--yellow);margin-block:auto;margin-inline-end:.32em;vertical-align:middle}
-  .bleed{margin-right:calc(var(--side)*-1)}
-  .big{font:400 clamp(21px,2.05vw,31px)/2.05 var(--mincho);color:var(--white);letter-spacing:.09em;word-break:auto-phrase;text-wrap:pretty}
+  .people{display:grid;gap:52px}
+  .people .role{font-size:14px;color:var(--sub);line-height:1.6}
+  .people h3{font-size:22px;margin-bottom:8px}
+  .people a{display:inline-block;margin-top:10px}
 
-  /* 写真は、下から幕が上がるように現れる。中の写真は少し大きめに置いて、スクロールでゆっくりずらす */
-  .ph{position:relative;overflow:hidden}
-  .ph>img{position:absolute;left:0;top:-9%;width:100%;height:118%;max-width:none;object-fit:cover;will-change:transform;
-    clip-path:inset(100% 0 0);transition:clip-path 1.7s cubic-bezier(.7,0,.15,1)}
-  .ph.in>img{clip-path:inset(0)}
-  .fade{opacity:0;transform:translateY(34px);transition:opacity 1.5s ease,transform 1.7s var(--slow)}
-  .fade.in{opacity:1;transform:none}
-  .fade.d1{transition-delay:.16s}.fade.d2{transition-delay:.32s}
+  .stories{margin-top:32px}
+  .stories li{border-top:1px solid var(--line)}
+  .stories li:last-child{border-bottom:1px solid var(--line)}
+  .stories summary{cursor:pointer;list-style:none;padding:20px 0;display:flex;justify-content:space-between;gap:20px;font-size:17px;line-height:1.8}
+  .stories summary::-webkit-details-marker{display:none}
+  .stories summary::after{content:"読む";flex:none;font-size:14px;line-height:30px;color:var(--sub)}
+  .stories [open] summary::after{content:"閉じる"}
+  .stories summary:hover::after{color:var(--text);text-decoration:underline;text-underline-offset:.4em}
+  .stories .b{padding:0 0 28px;max-width:36em}
+  .stories+.small{margin-top:16px}
 
-  /* 銛先の矢印がついたリンク */
-  .go{display:inline-flex;align-items:center;gap:18px;font:600 15px/1.5 var(--hand);letter-spacing:.08em;color:var(--white);transition:color .3s}
-  .go::after,.btn::after{content:"";flex:none;width:46px;height:11px;background:currentColor;transition:width .6s var(--slow);
-    -webkit-mask:var(--tip) right center/19.5px 11px no-repeat,linear-gradient(#000,#000) left center/calc(100% - 17px) 1.2px no-repeat;
-    mask:var(--tip) right center/19.5px 11px no-repeat,linear-gradient(#000,#000) left center/calc(100% - 17px) 1.2px no-repeat}
-  .go:hover{color:var(--yellow)}
-  .go:hover::after{width:78px}
-  .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;padding:22px 28px;font:600 16px/1.3 var(--hand);letter-spacing:.1em;white-space:nowrap;
-    border:1px solid rgba(241,237,227,.55);color:var(--white);transition:background .35s,color .35s,border-color .35s}
-  .btn:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
-  .btn:hover::after{width:66px}
-  .btn.y{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
-  .btn.y:hover{background:#fff;border-color:#fff}
-
-  /* ---- 竹銛とは ---- */
-  #about{padding-top:clamp(60px,8vw,120px)}
-  .ab-1{aspect-ratio:2.75}
-  .ab-t{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);margin-top:clamp(44px,5vw,84px);align-items:start}
-  .ab-t p:last-child{padding-top:.5em}
-  .pts{margin-top:clamp(110px,14vw,220px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px)}
-  .pt{display:contents}
-  .pt .tx{align-self:end}
-  .pt h3{font:400 clamp(27px,3vw,46px)/1.5 var(--brush);letter-spacing:.08em;color:var(--white);margin-bottom:.45em}
-  .pt:nth-child(1) .ph{grid-column:1/7;grid-row:1;aspect-ratio:4/5}
-  .pt:nth-child(1) .tx{grid-column:7/13;grid-row:1;padding-bottom:clamp(10px,3vw,50px)}
-  .pt:nth-child(2) .ph{grid-column:7/13;grid-row:2;aspect-ratio:1/1.02;margin-top:clamp(70px,9vw,150px)}
-  .pt:nth-child(2) .tx{grid-column:2/7;grid-row:2;padding-bottom:clamp(10px,5vw,90px)}
-  .pt:nth-child(3) .ph{grid-column:1/7;grid-row:3;aspect-ratio:1/.92;margin-top:clamp(70px,9vw,150px)}
-  .pt:nth-child(3) .tx{grid-column:7/13;grid-row:3;padding-bottom:clamp(10px,3vw,50px)}
-
-  /* ---- メンバー ---- */
-  .mems{display:flex;gap:clamp(8px,.8vw,14px)}
-  .mem{position:relative;flex:1 1 0;height:clamp(600px,86vh,880px);overflow:hidden;color:var(--white);transition:flex-grow 1.1s var(--slow)}
-  .mem .ph{position:absolute;inset:0}
-  .mem .ph>img{filter:brightness(.72);transition:filter .9s,clip-path 1.7s cubic-bezier(.7,0,.15,1)}
-  .mem .sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,15,22,.95) 6%,rgba(6,15,22,.62) 38%,rgba(6,15,22,0) 72%),linear-gradient(to left,rgba(6,15,22,.55),rgba(6,15,22,0) 45%)}
-  .mem .nm{position:absolute;right:clamp(18px,2.2vw,38px);top:clamp(26px,3vw,46px);writing-mode:vertical-rl;display:flex;align-items:flex-start;gap:12px}
-  .mem h3{font:400 clamp(36px,min(4vw,7vh),66px)/1.1 var(--brush);letter-spacing:.07em;white-space:nowrap}
-  .mem .rank{font:600 15px/1 var(--hand);letter-spacing:.2em;background:var(--yellow);color:var(--ink);padding:12px 7px 9px}
-  /* 名前の列には入り込ませない（背の低いPCで重なるため） */
-  .mem .tx{position:absolute;left:clamp(22px,2.6vw,46px);right:calc(clamp(36px,min(4vw,7vh),66px)*1.1 + clamp(18px,2.2vw,38px) + 22px);bottom:clamp(24px,2.8vw,44px)}
-  .mem .tx p{max-width:30em;font-size:15.5px;line-height:2.05}
-  .mem .tx .go{margin-top:18px}
-  .mem .tx small{display:block;font:400 13px/1.6 var(--hand);letter-spacing:.05em;color:var(--text)}
-  .mem .tx b{font-weight:600;font-size:17px;letter-spacing:.04em}
-  @media (hover:hover) and (min-width:1100px){
-    .mem:hover{flex-grow:1.35}
-    .mem:hover .ph>img{filter:brightness(1)}
-  }
-
-  /* ---- アトリエ：PCは縦のスクロールで横に進む。スマホは指で横に送る ---- */
-  .at{margin-top:clamp(130px,17vw,260px);position:relative}
-  .at-in{display:flex;flex-direction:column;justify-content:center}
-  .at-h{display:flex;align-items:baseline;gap:8px 34px;flex-wrap:wrap;padding:0 var(--side);margin-bottom:clamp(22px,3.4vh,40px)}
-  .at-h h3{font:400 clamp(27px,3vw,46px)/1.4 var(--brush);letter-spacing:.08em;color:var(--white)}
-  .at-h p{font:400 14px/1.6 var(--hand);color:var(--sub);letter-spacing:.05em}
-  .at-track{display:flex;align-items:flex-start;gap:clamp(14px,2vw,34px);padding:0 var(--side);width:max-content}
-  .at-track figure{flex:none}
-  .at-track button{display:block;height:var(--h);aspect-ratio:var(--r);overflow:hidden;cursor:zoom-in}
-  .at-track img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--slow)}
-  .at-track button:hover img{transform:scale(1.045)}
-  .at-track figure{--h:58vh}
-  .at-track figure:nth-child(even){--h:44vh;margin-top:14vh}
-  .at-track figure:nth-child(3n){--h:50vh}
-  .at-track figcaption{font:400 14px/1.8 var(--hand);letter-spacing:.04em;color:var(--text);margin-top:12px;max-width:26em}
-  .at.pin .at-in{position:sticky;top:0;height:100vh;overflow:hidden;padding-top:60px}
-  .at:not(.pin) .at-scroll{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .at:not(.pin) .at-scroll::-webkit-scrollbar{display:none}
-  .at:not(.pin) figure{scroll-snap-align:center}
-
-  /* ---- 海の話 ---- */
-  .st-lead{max-width:34em;margin-bottom:clamp(40px,5vw,76px)}
-  .stories>li{border-top:1px solid var(--line)}
-  .stories>li:last-child{border-bottom:1px solid var(--line)}
-  .story summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:clamp(64px,8vw,130px) minmax(0,1fr) auto;column-gap:16px;align-items:center;padding:clamp(28px,3.4vw,54px) 0}
-  .story summary::-webkit-details-marker{display:none}
-  .story .no{font:400 16px/1 var(--mincho);letter-spacing:.16em;color:var(--yellow)}
-  .story h3{font:400 clamp(24px,3.2vw,50px)/1.45 var(--brush);letter-spacing:.06em;color:var(--white);transition:transform .8s var(--slow),color .3s}
-  .story .gist{grid-column:2;font:400 15px/1.8 var(--hand);letter-spacing:.04em;color:var(--sub);margin-top:4px}
-  .story .open{grid-column:3;grid-row:1/3;width:42px;height:42px;position:relative}
-  .story .open::before,.story .open::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:1.5px;margin:-.75px 0 0 -13px;background:currentColor;transition:transform .5s var(--slow)}
-  .story .open::after{transform:rotate(90deg)}
-  .story[open] .open::after{transform:rotate(0)}
-  .story summary:hover h3{color:var(--yellow);transform:translateX(12px)}
-  .story .body{padding:0 clamp(0px,6vw,110px) clamp(40px,4.5vw,70px) calc(clamp(64px,8vw,130px) + 16px)}
-  .story[open] .body{animation:rise 1s var(--slow)}
-  .story .body p{max-width:38em}
-  @keyframes rise{from{opacity:0;transform:translateY(-14px)}}
-  .note{font:400 13px/1.9 var(--hand);color:var(--sub);letter-spacing:.04em;margin-top:22px}
-
-  /* ---- 動画と写真 ---- */
-  .md-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px clamp(24px,4vw,70px);align-items:end;margin-bottom:clamp(28px,3vw,48px)}
-  .md-h h3{font:400 clamp(27px,3vw,46px)/1.4 var(--brush);letter-spacing:.06em;color:var(--white);white-space:nowrap}
-  /* Chromeは、海（固定したcanvas）の手前に完全に不透明な四角があると、その上下の海まで描き落とすことがある。
-     プレイヤーに地の色を付けず、埋め込みをごくわずかに透かして避ける */
-  .player iframe,.ig-frame,.ig-posts iframe{opacity:.999}
-  .player{aspect-ratio:16/9;position:relative;overflow:hidden}
+  .player{position:relative;aspect-ratio:16/9;margin-top:20px;background:#182836}
   .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .player button,.player a{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .player img{width:100%;height:100%;object-fit:cover;filter:brightness(.8);transition:filter .7s,transform 1.8s var(--slow)}
-  .player :hover>img{filter:brightness(1);transform:scale(1.025)}
-  .player :is(button,a)::before{content:"";position:absolute;inset:45% 0 0;z-index:1;background:linear-gradient(transparent,rgba(5,13,19,.82))}
-  .player .cap{z-index:2;position:absolute;left:clamp(18px,3vw,48px);right:18px;bottom:clamp(16px,2.6vw,42px);display:flex;align-items:center;gap:clamp(14px,1.8vw,28px);
-    font:400 clamp(17px,2.2vw,34px)/1.4 var(--brush);color:#fff;letter-spacing:.04em;text-wrap:balance;text-shadow:0 0 22px #000}
-  .player .play{flex:none;width:clamp(56px,6vw,92px);aspect-ratio:1/1;border-radius:50%;background:var(--yellow);display:grid;place-items:center;transition:transform .6s var(--slow)}
-  .player .play::after{content:"";width:28%;aspect-ratio:.86/1;margin-left:7%;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
-  .player :hover>.cap .play{transform:scale(1.08)}
-  .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,2vw,34px);margin-top:24px}
-  .vids button,.vids a{display:block;width:100%;padding:16px 0;font-size:15.5px;line-height:1.7;color:var(--sub);border-top:2px solid var(--line);transition:color .3s,border-color .3s}
-  .vids :is(button,a):hover,.vids .on{color:var(--white)}
-  .vids .on{border-color:var(--yellow)}
-  .yt-f{display:flex;justify-content:space-between;align-items:center;gap:14px 40px;flex-wrap:wrap;margin-top:20px}
-  .yt-f .note{margin:0}
-  .ig{margin-top:clamp(110px,13vw,200px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,4vw,70px);align-items:start}
-  .ig-l{position:sticky;top:120px}
-  .ig-l h3{font:400 clamp(27px,3vw,46px)/1.5 var(--brush);letter-spacing:.06em;color:var(--white)}
-  .ig-l p{margin:18px 0 26px;max-width:26em}
-  .ig-frame{display:block;width:100%;height:640px;border:0;background:#fff}
-  .ig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .ig-grid a{position:relative;aspect-ratio:1/1;overflow:hidden;display:block;background:#0d2430}
-  .ig-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--slow)}
-  .ig-grid a:hover img{transform:scale(1.05)}
-  .ig-grid .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;
-    font:400 13px/1.6 var(--hand);letter-spacing:.03em;opacity:0;transition:opacity .3s}
-  .ig-grid a:hover .cap,.ig-grid a:focus-visible .cap{opacity:1}
-  .ig-grid .tag{position:absolute;z-index:1;left:10px;top:10px;background:var(--paper);color:var(--ink);font:600 12px/1 var(--hand);padding:6px 9px}
-  .ig-posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+  .player :is(button,a){position:absolute;inset:0;width:100%;height:100%}
+  .player img{height:100%;object-fit:cover}
+  .player span{position:absolute;left:0;bottom:0;background:var(--ai);padding:8px 20px 0 0;font-size:15px;line-height:1.8}
+  .vids{margin:14px 0 20px}
+  .vids :is(button,a){display:block;width:100%;padding:5px 0;line-height:1.8;color:var(--sub);text-decoration:none}
+  .vids :is(button,a):hover,.vids .on{color:var(--text)}
+  .vids .on{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
+  .ig{margin-top:80px}
+  #ig-feed{margin-top:20px;max-width:540px}
+  .ig-frame{display:block;width:100%;height:600px;border:0;background:#fff}
+  .ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .ig-grid img{aspect-ratio:1/1;object-fit:cover}
+  .ig-posts{display:grid;gap:16px}
   .ig-posts iframe{width:100%;height:560px;border:0;background:#fff}
 
-  /* ---- お問い合わせ：海から上がって、アトリエに戻ってくる ---- */
-  .ct{position:relative;margin-top:clamp(130px,16vw,240px);min-height:max(100vh,680px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(260px,34vh,420px) var(--side) clamp(70px,9vh,120px);color:var(--white);overflow:hidden}
-  .ct-bg{position:absolute;inset:0;-webkit-mask:linear-gradient(transparent,#000 42%);mask:linear-gradient(transparent,#000 42%)}
-  .ct-bg img{position:absolute;left:0;top:-6%;width:100%;height:112%;max-width:none;object-fit:cover}
-  .ct-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,8,6,.94) 4%,rgba(9,8,6,.66) 44%,rgba(9,8,6,.15) 80%)}
-  .ct>*:not(.ct-bg){position:relative}
-  .ct h2{font:400 clamp(44px,7.2vw,124px)/1.25 var(--brush);letter-spacing:.06em;white-space:nowrap}
-  .ct .who{margin-top:.6em;font-size:clamp(16px,1.3vw,19px)}
-  .ct-id{display:inline-block;font:400 clamp(25px,5vw,84px)/1.3 var(--en-s);letter-spacing:.01em;color:var(--yellow);transition:color .3s;align-self:flex-start}
-  .ct-id:hover{color:#fff}
-  .ct-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(56px,6vw,90px)}
-  .ct .spear-h{position:absolute;left:0;bottom:-46px;width:min(1436px,96vw);max-width:none;transform:translateX(-112%);transition:transform 1.9s cubic-bezier(.16,.84,.2,1) .35s;pointer-events:none}
-  .ct .idw{position:relative;align-self:flex-start;margin-right:auto;width:100%}
-  .idw.in .spear-h{transform:none}
+  .handle{font-size:clamp(20px,2.4vw,27px);line-height:1.6;letter-spacing:.02em}
+  .dm{display:inline-block;margin-top:24px;padding:13px 40px;background:var(--yellow);color:#22261f;font-weight:500;text-decoration:none}
+  .dm:hover{background:#fff}
 
-  /* ---- 奥付 ---- */
-  footer{background:#0b0a08;padding:clamp(60px,7vw,110px) var(--side) 34px}
-  .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:40px 70px;flex-wrap:wrap}
-  .ft-logo{font:400 clamp(58px,12vw,196px)/1 var(--brush);letter-spacing:.04em;color:var(--white);white-space:nowrap;margin-left:-.04em}
-  .ft ul{display:grid;gap:6px;font-size:15px;line-height:1.9}
-  .ft-l{display:flex;gap:clamp(36px,5vw,90px)}
-  .ft ul a{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1px;transition:background-size .5s var(--slow);padding-bottom:3px}
-  .ft ul a:hover{background-size:100% 1px}
-  .copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;margin-top:clamp(44px,5vw,80px);font:400 13px/1.8 var(--hand);color:#a39f94;letter-spacing:.04em;padding-right:84px}
+  footer{margin-top:150px;padding:36px var(--side) 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:24px 60px;flex-wrap:wrap;font-size:14px;line-height:2}
+  footer .logo{line-height:28px}
+  footer ul{display:flex;flex-wrap:wrap;gap:0 28px}
+  footer .small{width:100%;font-size:13px}
 
-  /* ---- ページトップ：銛の形。文字の輪がゆっくり回る ---- */
-  .totop{position:fixed;right:clamp(12px,1.8vw,28px);bottom:clamp(12px,1.8vw,28px);z-index:20;width:92px;height:92px;border-radius:50%;
-    background:rgba(8,20,28,.72);color:var(--white);display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(16px);
-    transition:opacity .5s,visibility .5s,transform .5s,background .3s,color .3s}
-  .totop.show{opacity:1;visibility:visible;transform:none}
-  .totop svg{width:100%;height:100%;overflow:visible}
-  .totop .ring{transform-origin:50px 50px;animation:spin 18s linear infinite}
-  .totop text{font:400 8.6px var(--en-s);fill:currentColor}
-  .totop .spear{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
-  .totop:hover .spear{transform:translateY(-7px)}
-  .totop:hover{background:var(--yellow);color:var(--ink)}
-  @keyframes spin{to{transform:rotate(360deg)}}
+  .fade{opacity:0;transition:opacity 1.4s}
+  .fade.in{opacity:1}
 
-  .lb{position:fixed;inset:0;z-index:50;background:rgba(5,13,19,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out;color:var(--white)}
-  .lb.open{display:flex}
-  .lb img{max-height:80vh;width:auto}
-  .lb p{margin-top:18px;font:400 15px/1.8 var(--hand);text-align:center}
-
-  @media (max-width:1100px){
-    nav{display:none}
-    .menu-btn{display:flex}
-    .hd-right{gap:16px}
-  }
-  /* タブレットとスマホ：題は横書きにして上へ */
   @media (max-width:860px){
-    body{font-size:15.5px;line-height:2.1;letter-spacing:.05em}
-    header{height:68px}
-    .logo{font-size:21px}
-    .hd-cta{padding:12px 13px;font-size:13px}
-    .catch{left:auto;right:26px;top:104px;font-size:clamp(22px,min(7vw,3.9vh),38px)}
-    .catch span+span{margin-top:1.8em}
-    .hero-en{right:auto;left:20px;text-align:left;bottom:84px;font-size:clamp(50px,16.4vw,112px)}
-    .stage img{object-position:70% 50%}
-    .stage::after{background:linear-gradient(to bottom,rgba(10,8,5,.5),rgba(10,8,5,0) 24%,rgba(10,8,5,0) 48%,rgba(10,8,5,.66)),linear-gradient(to left,rgba(10,8,5,.5),rgba(10,8,5,0) 60%)}
-
-    .dive{height:250vh}
-    .spear-v{left:20%;margin-left:0}
-    .lead{right:24px;top:46%;font-size:clamp(19px,min(5.9vw,3.7vh),34px);line-height:2}
-    .dive .say{left:auto;right:24px;bottom:28px;width:min(66vw,24em);font-size:14.5px;line-height:1.95}
-
-    .sec{display:block;padding-top:140px}
-    #about{padding-top:80px}
-    .sec>.h{position:static;margin-bottom:38px}
-    .h h2{writing-mode:horizontal-tb;font-size:clamp(46px,14vw,84px);line-height:1.2}
-    .h h2::before{display:block;margin:0 0 16px .06em}
-    .big{font-size:20px;line-height:1.95}
-    .ab-1{margin-left:calc(var(--side)*-1);aspect-ratio:3/2}
-    .ab-t{grid-template-columns:minmax(0,1fr);gap:22px}
-    .pts{display:block;margin-top:96px}
-    .pt{display:block}
-    .pt+.pt{margin-top:76px}
-    .pt .ph{margin-top:0!important}
-    .pt .tx{padding:24px 0 0!important}
-    .pt:nth-child(odd) .ph{margin-left:calc(var(--side)*-1);margin-right:12%}
-    .pt:nth-child(even) .ph{margin-right:calc(var(--side)*-1);margin-left:12%}
-    .pt:nth-child(even) .tx{padding-left:12%!important}
-    .pt h3{font-size:clamp(27px,7.6vw,42px)}
-
-    .mems{flex-direction:column;margin-left:calc(var(--side)*-1)}
-    .mem{flex:none;height:auto;min-height:min(150vw,760px);display:flex;align-items:flex-end}
-    .mem .tx{position:relative;left:0;right:0;bottom:0;padding:calc(clamp(38px,10.4vw,60px)*8.3 + 124px) 22px 34px}
-    .mem h3{font-size:clamp(38px,10.4vw,60px)}
-
-    .at-h p{width:100%}
-    .at-track figure{--h:min(92vw,56vh)}
-    .at-track figure:nth-child(even){--h:min(74vw,45vh);margin-top:min(18vw,11vh)}
-    .at-track figure:nth-child(3n){--h:min(82vw,50vh)}
-    .at-track button{max-width:84vw}
-
-    .story summary{grid-template-columns:minmax(0,1fr) auto;padding:26px 0}
-    .story .no{grid-column:1/-1;margin-bottom:10px;font-size:15px}
-    .story h3{grid-column:1}
-    .story .gist{grid-column:1}
-    .story .open{grid-column:2;grid-row:2/4}
-    .story .body{padding:0 0 36px}
-
-    .md-h{grid-template-columns:minmax(0,1fr)}
-    .md-h h3,.ig-l h3{font-size:clamp(25px,7.2vw,42px)}
-    .player{margin:0 calc(var(--side)*-1)}
-    .vids{grid-template-columns:minmax(0,1fr)}
-    .vids :is(button,a){padding:13px 0;border-top-width:1px}
-    .ig{grid-template-columns:minmax(0,1fr)}
-    .ig-l{position:static}
-    .ig-l p{margin:12px 0 18px}
-
-    .ct{min-height:100vh;min-height:100svh;padding-top:44vh}
-    .ct h2{font-size:clamp(40px,13.4vw,96px)}
-    .ct-id{font-size:clamp(24px,8.3vw,60px)}
-    .ct .spear-h{width:150vw;left:calc(var(--side)*-1);bottom:-34px;margin-left:-58vw}
-    .ct-go{flex-direction:column}
-    .ft-logo{font-size:clamp(58px,21vw,150px)}
-    .ft-l{gap:34px;flex-wrap:wrap}
-    .totop{width:68px;height:68px}
+    header{height:60px;padding:0 24px}
+    .menu-btn{display:block}
+    nav{position:fixed;inset:60px 0 0;background:var(--ai);padding:36px 24px;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+    .menu-open nav{visibility:visible;opacity:1}
+    nav ul{display:grid;gap:18px}
+    nav a{font-size:19px}
+    .hero h1{right:28px;font-size:clamp(20px,3.6vh,28px)}
+    section{padding-top:96px}
+    .row{display:block}
+    h2{font-size:28px;margin-bottom:22px}
+    .photos{gap:28px 12px;padding-top:64px}
+    .photos .w{margin:0 -24px}
+    .photos .w figcaption{padding:0 24px}
+    .photos figcaption{font-size:13px}
+    footer{margin-top:110px}
+    footer ul{display:block}
   }
-  @media (max-width:860px) and (max-height:600px){
-    .catch{top:84px;font-size:20px}
-    .hero-en{font-size:46px;bottom:64px}
-    .lead{font-size:17px;top:39%}
-    .dive .say{font-size:13.5px;bottom:18px;line-height:1.85}
-  }
-  @media (max-width:350px){
-    .logo{font-size:18px}
-    .hd-cta{padding:11px 10px;font-size:12px}
-    .md-h h3{white-space:normal}
-  }
-  /* 横に倒したスマホなど、背の低い画面 */
-  @media (max-height:520px){
-    .hero{min-height:0}
-    .catch{top:78px;font-size:22px}
-    .dive .say{display:none}
-    .mem{height:560px}
-  }
-
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .fade{opacity:1;transform:none;transition:none}
-    .ph>img{clip-path:none;transition:none}
-    .stage figure,.stage img,.catch span,.hero-en span,.ct .spear-h{transition:none}
-    .stage img{transform:none}
-    .totop .ring{animation:none}
-    .op-half{transition:opacity .6s}.lift .op-half{transform:none;opacity:0}
-    .op-logo span{animation:none;opacity:1}.op-cut{display:none}
+    .fade{opacity:1;transition:none}
+    .opening{transition:none}.opening b{animation:none}
   }
 </style>
 </head>
 <body class="wait">
 
-<div class="opening" id="opening" aria-hidden="true">
-  <div class="op-half"><div class="op-in"><div class="op-logo"><span>竹</span><span>銛</span><span>世</span><span>海</span></div></div></div>
-  <div class="op-half"><div class="op-in"><div class="op-logo"><span>竹</span><span>銛</span><span>世</span><span>海</span></div></div></div>
-  <i class="op-cut"></i>
-</div>
-
-<div class="stage" id="stage" aria-hidden="true">
-  <figure class="on"><img src="img/hero-guns.jpg" alt=""></figure>
-  <figure><img src="img/hero-wall.jpg" alt=""></figure>
-  <figure><img src="img/hero-bamboo.jpg" alt=""></figure>
-</div>
-<canvas class="sea" id="sea" aria-hidden="true"></canvas>
+<div class="opening" id="opening" aria-hidden="true"><b>竹銛世海</b></div>
 
 <header id="hd">
   <a class="logo" href="#top">竹銛世海</a>
-  <div class="hd-right">
-    <nav aria-label="ページの案内">
-      <ul>
-        <li><a href="#about">竹銛とは</a></li>
-        <li><a href="#members">メンバー</a></li>
-        <li><a href="#stories">海の話</a></li>
-        <li><a href="#media">動画と写真</a></li>
-      </ul>
-    </nav>
-    <a class="hd-cta" href="#contact">お問い合わせ</a>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く"><i></i><i></i></button>
-  </div>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
+  <nav id="nav" aria-label="ページの案内">
+    <ul>
+      <li><a href="#about">竹銛とは</a></li>
+      <li><a href="#members">メンバー</a></li>
+      <li><a href="#stories">海の話</a></li>
+      <li><a href="#media">動画と写真</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+  </nav>
 </header>
 
-<div class="drawer" id="drawer">
-  <ul>
-    <li><a href="#about">竹銛とは</a></li>
-    <li><a href="#members">メンバー</a></li>
-    <li><a href="#stories">海の話</a></li>
-    <li><a href="#media">動画と写真</a></li>
-    <li><a href="#contact">お問い合わせ</a></li>
-  </ul>
-</div>
-
 <main>
-  <section class="hero" id="top" aria-label="竹銛世海">
-    <h1 class="catch"><span>竹で銛をつくり、</span><span>その銛で、海に潜る。</span></h1>
-    <div class="hero-en" aria-hidden="true"><span>Bamboo</span><span>Spearfishing</span></div>
-  </section>
+  <div class="hero" id="top">
+    <img class="on" src="img/wall.jpg" alt="手づくりの銃が並ぶ居間の壁">
+    <img src="img/guns.jpg" alt="">
+    <img src="img/bamboo.jpg" alt="">
+    <h1>竹で銛をつくり、<br>その銛で、海に潜る。</h1>
+  </div>
 
-  <!-- 潜る -->
-  <section class="dive" id="dive" aria-label="手づくりの竹銛">
-    <div class="dive-in">
-      <div class="spear-v" id="spear" aria-hidden="true"><i></i></div>
-      <p class="lead" id="lead">竹を細く割り、<br>何枚も貼り合わせて柄にした、<br>手づくりの銛です。</p>
-      <p class="say" id="say">金属やカーボンの銛があたりまえになった今、竹銛世海では、あえて竹で銛をつくり、その銛を持って海に潜っています。</p>
-    </div>
-  </section>
-
-  <!-- 竹銛とは -->
-  <section class="sec" id="about">
-    <div class="h"><h2>竹銛とは</h2></div>
-    <div>
-      <div class="ph ab-1 bleed"><img data-p src="img/bamboo-end.jpg" alt="軒下の棚に寝かせた竹と、細く割った竹ひご"></div>
-      <div class="ab-t">
-        <p class="big fade">材料の竹を選び、割り、貼り合わせ、自分たちの手で仕上げた一本で魚を突く。</p>
-        <p class="fade d1">このおもしろさを、もっと多くの人に知ってほしくて、このサイトをつくりました。</p>
-      </div>
-      <div class="pts">
-        <article class="pt">
-          <div class="ph"><img data-p src="img/shaft.jpg" alt="仕上がった柄と、貼り合わせる前の竹ひご" loading="lazy"></div>
-          <div class="tx fade"><h3>竹から、<br>手でつくる</h3><p>工場ではなく、自宅のアトリエで一本ずつ。材料の竹を乾かすところから始まります。</p></div>
-        </article>
-        <article class="pt">
-          <div class="ph"><img data-p src="img/guns-close.jpg" alt="竹の銃身に、木を削ったグリップ" loading="lazy"></div>
-          <div class="tx fade"><h3>一本ごとに、<br>顔が違う</h3><p>竹の節も色も、一本ずつ違います。同じ銛は、二本とできません。</p></div>
-        </article>
-        <article class="pt">
-          <div class="ph"><img data-p src="img/turtle.jpg" alt="ウミガメの剥製と、その下に並ぶ銛" loading="lazy"></div>
-          <div class="tx fade"><h3>仲間と、<br>海に出る</h3><p>竹銛で潜る人たちが、Facebookグループ「竹銛世海」に集まっています。</p><a class="go" id="ab-fb" href="#contact" target="_blank" rel="noopener" style="margin-top:14px">グループを見る</a></div>
-        </article>
+  <section id="about">
+    <div class="row fade">
+      <h2>竹銛とは</h2>
+      <div class="txt">
+        <p>竹を細く割り、何枚も貼り合わせて柄にした、手づくりの銛です。</p>
+        <p>セニョール小島が、自宅のアトリエで一本ずつつくっています。竹の節も色も違うので、同じ銛は二本とできません。</p>
+        <p>竹銛で潜る仲間は、<a id="ab-fb" href="#" target="_blank" rel="noopener">Facebookグループ「竹銛世海」</a>に集まっています。</p>
       </div>
     </div>
+    <div class="photos" id="photos"></div>
   </section>
 
-  <!-- メンバー -->
-  <section class="sec" id="members">
-    <div class="h"><h2>メンバー</h2></div>
-    <div class="mems bleed">
-      <article class="mem">
-        <div class="ph"><img data-p src="img/hero-wall.jpg" alt="" loading="lazy" style="object-position:26% 50%"></div><div class="sh"></div>
-        <div class="nm"><h3>セニョール小島</h3><span class="rank">大将</span></div>
-        <div class="tx fade">
-          <p>竹銛世海の銛と銃は、ほとんどがこの人の手づくりです。自宅がそのままアトリエになっていて、居間の壁には仕上げた銃が波の模様に沿って並んでいます。仲間うちでは「竹銛界のレジェンド」。</p>
-          <a class="go" id="m-ig" href="#" target="_blank" rel="noopener"><span><small>個人のInstagram（お問い合わせもこちら）</small><b id="m-ig-handle">Instagram</b></span></a>
+  <section id="members">
+    <div class="row fade">
+      <h2>メンバー</h2>
+      <div class="people txt">
+        <div>
+          <p class="role">大将</p>
+          <h3>セニョール小島</h3>
+          <p>竹銛世海の銛と銃は、ほとんどがこの人の手づくりです。仲間うちでは「竹銛界のレジェンド」。</p>
+          <a id="m-ig" href="#" target="_blank" rel="noopener">Instagram</a>
         </div>
-      </article>
-      <article class="mem">
-        <div class="ph"><img data-p src="img/hero-guns.jpg" alt="" loading="lazy" style="object-position:62% 50%"></div><div class="sh"></div>
-        <div class="nm"><h3>竹銛ライダー</h3><span class="rank">リーダー</span></div>
-        <div class="tx fade d1">
-          <p>本名は古田裕二。「竹銛ライダー」の名前で、竹銛を持って潜り、海の中から魚突きを撮って YouTube に載せています。</p>
-          <a class="go" id="m-yt" href="#" target="_blank" rel="noopener"><span><small>古田裕二さんの個人YouTube</small><b>竹銛ライダー</b></span></a>
+        <div>
+          <p class="role">リーダー</p>
+          <h3>竹銛ライダー（古田裕二）</h3>
+          <p>竹銛を持って潜り、魚突きの様子を海の中から撮っています。</p>
+          <a id="m-yt" href="#" target="_blank" rel="noopener">YouTube</a>
         </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- アトリエ -->
-  <section class="at" id="atelier" aria-label="セニョール小島のアトリエ">
-    <div class="at-in">
-      <div class="at-h fade"><h3>セニョール小島のアトリエ</h3><p>写真を押すと大きく表示されます。</p></div>
-      <div class="at-scroll" id="at-scroll"><div class="at-track" id="strip"></div></div>
-    </div>
-  </section>
-
-  <!-- 海の話 -->
-  <section class="sec" id="stories">
-    <div class="h"><h2>海の話</h2></div>
-    <div>
-      <p class="big st-lead fade">セニョール小島から聞いた、海での体験談。聞いたときの口調のまま、<span style="white-space:nowrap">一話ずつ</span>載せていきます。</p>
-      <ul class="stories" id="stories-list"></ul>
-      <p class="note">いまの三話は見本です。題も本文も、本人の話に差し替えます。</p>
-    </div>
-  </section>
-
-  <!-- 動画と写真 -->
-  <section class="sec" id="media">
-    <div class="h"><h2>動画と写真</h2></div>
-    <div>
-      <div class="md-h fade"><h3>竹銛ライダーのYouTube</h3><p>メンバーの古田裕二さん（竹銛ライダー）の個人チャンネルです。海の中から撮った、竹銛の魚突きが見られます。</p></div>
-      <div class="player fade" id="player"></div>
-      <ul class="vids" id="vids"></ul>
-      <div class="yt-f"><p class="note" id="yt-note"></p><a class="go" id="yt-ch" href="#" target="_blank" rel="noopener">チャンネルを見る</a></div>
-
-      <div class="ig">
-        <div class="ig-l fade">
-          <h3>セニョール小島の<br>Instagram</h3>
-          <p>セニョール小島の個人アカウントです。アトリエや海の写真が見られます。</p>
-          <a class="go" id="ig-follow" href="#" target="_blank" rel="noopener"><span id="ig-handle"></span></a>
-        </div>
-        <div class="fade d1"><div id="ig-feed"></div><p class="note" id="ig-note" hidden></p></div>
       </div>
     </div>
   </section>
 
-  <!-- お問い合わせ -->
-  <section class="ct" id="contact">
-    <div class="ct-bg" aria-hidden="true"><img data-p src="img/hero-wall.jpg" alt="" loading="lazy"></div>
-    <h2 class="fade">お問い合わせ</h2>
-    <p class="who fade">セニョール小島の個人Instagramで受け付けています。</p>
-    <div class="idw" id="idw">
-      <a class="ct-id" id="c-handle" href="#" target="_blank" rel="noopener"></a>
-      <img class="spear-h" src="img/spear.webp" alt="" loading="lazy">
+  <section id="stories">
+    <div class="row fade">
+      <h2>海の話</h2>
+      <div>
+        <p class="txt">セニョール小島から聞いた、海での体験談です。</p>
+        <ul class="stories" id="stories-list"></ul>
+        <p class="small">いまの三話は見本です。本人の話に差し替えます。</p>
+      </div>
     </div>
-    <div class="ct-go fade">
-      <a class="btn y" id="c-dm" href="#" target="_blank" rel="noopener">DMを送る</a>
-      <a class="btn" id="c-ig" href="#" target="_blank" rel="noopener">プロフィールを見る</a>
+  </section>
+
+  <section id="media">
+    <div class="row fade">
+      <h2>動画と写真</h2>
+      <div>
+        <h3>竹銛ライダーのYouTube</h3>
+        <div class="player" id="player"></div>
+        <ul class="vids" id="vids"></ul>
+        <p><a id="yt-ch" href="#" target="_blank" rel="noopener">チャンネルを見る</a></p>
+        <p class="small" id="yt-note"></p>
+        <div class="ig">
+          <h3>セニョール小島のInstagram</h3>
+          <div id="ig-feed"></div>
+          <p class="small" id="ig-note" hidden></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="row fade">
+      <h2>お問い合わせ</h2>
+      <div>
+        <p>セニョール小島のInstagramで受け付けています。</p>
+        <p class="handle"><a id="c-handle" href="#" target="_blank" rel="noopener"></a></p>
+        <a class="dm" id="c-dm" href="#" target="_blank" rel="noopener">DMを送る</a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="ft">
-    <a class="ft-logo" href="#top">竹銛世海</a>
-    <div class="ft-l">
-      <ul>
-        <li><a href="#about">竹銛とは</a></li>
-        <li><a href="#members">メンバー</a></li>
-        <li><a href="#stories">海の話</a></li>
-        <li><a href="#media">動画と写真</a></li>
-      </ul>
-      <ul>
-        <li><a id="ft-ig" href="#media" target="_blank" rel="noopener">セニョール小島のInstagram</a></li>
-        <li><a id="ft-yt" href="#media" target="_blank" rel="noopener">竹銛ライダーのYouTube</a></li>
-        <li><a id="ft-fb" href="#contact" target="_blank" rel="noopener">Facebookグループ</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="copy">
-    <p>デモ版です。文章の一部と海の話、動画の一部は仮のものです。写真の無断転載はご遠慮ください。</p>
-    <p>© 2026 竹銛世海</p>
-  </div>
+  <a class="logo" href="#top">竹銛世海</a>
+  <ul>
+    <li><a id="ft-ig" href="#" target="_blank" rel="noopener">セニョール小島のInstagram</a></li>
+    <li><a id="ft-yt" href="#" target="_blank" rel="noopener">竹銛ライダーのYouTube</a></li>
+    <li><a id="ft-fb" href="#" target="_blank" rel="noopener">Facebookグループ</a></li>
+    <li><a href="#top">ページの先頭へ</a></li>
+  </ul>
+  <p class="small">デモ版です。海の話と動画は仮のものです。写真の無断転載はご遠慮ください。</p>
 </footer>
-
-<a class="totop" id="totop" href="#top" aria-label="ページの先頭へ">
-  <svg viewBox="0 0 100 100" aria-hidden="true">
-    <defs><path id="ring" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
-    <g class="ring"><text><textPath href="#ring" textLength="248" lengthAdjust="spacing">PAGE TOP · PAGE TOP · PAGE TOP · </textPath></text></g>
-    <!-- 銛：上向きの銛先、かえし、竹の柄、黄色いテープ -->
-    <g class="spear" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M50 24 L45.5 35 L50 33 L54.5 35 Z" fill="currentColor"/>
-      <path d="M46.5 39 L50 35.5 L53.5 39"/>
-      <path d="M50 33 V76"/>
-      <path d="M48 52 H52 M48 64 H52" stroke-width="1"/>
-      <rect x="48.2" y="69" width="3.6" height="4" fill="#f2c230" stroke="none"/>
-    </g>
-  </svg>
-</a>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="写真の拡大"><img alt=""><p></p></div>
 
 <script>
 {
   // ---- ここだけ書き換えれば、動画と投稿の中身が差し替わる ----
   const SNS = {
-    // グループのURL。空のあいだはFacebook内の検索結果を開く
     facebookGroup: 'https://www.facebook.com/share/g/1A1ZEkQG2Q/',
-    facebookGroupName: '竹銛世海',
     // Instagramのユーザー名（@の後ろ）。問い合わせのDMの宛先にもなる
     instagramUser: 'kojimashouji.senor',
     // 最新の投稿を並べる方法。上から順に、入っているものを使う
-    //  1. instagramFeed：Behold などの連携サービスが出す、投稿一覧のURL（JSON）。
-    //     本人のInstagramをサービスにつなぐと発行される。新しい投稿が自動で並ぶ
+    //  1. instagramFeed：Behold などの連携サービスが出す、投稿一覧のURL（JSON）
     //  2. instagramPosts：見せたい投稿のURLを並べる（例: https://www.instagram.com/p/xxxx/）
     //  3. どちらも空なら、Instagram のプロフィールの埋め込みを使う
     instagramFeed: '',
     instagramPosts: [],
     // 古田裕二さん（竹銛ライダー）の個人チャンネル。竹銛世海の公式チャンネルではない
     youtubeChannel: 'https://www.youtube.com/@bamboospearfishing',
-    // YouTubeのチャンネルID（UCで始まる）。入れるとチャンネルの新しい動画から順に流れる
-    // （チャンネルのページ →「チャンネルの詳細」→「チャンネルを共有」→「チャンネル ID をコピー」で分かる）
-    youtubeChannelId: '',
     // 一覧に出す動画。いちばん上が、最初に大きく出る
     youtubeVideos: [
       { id: '7vrwP0sTFM8', title: 'クエ112cm、20.3kg。記録更新' },
@@ -657,19 +275,16 @@
   };
   // ---- 海の話。話を足すときは、ここに一つ書き足す ----
   const STORIES = [
-    { title: 'はじめて竹で銛をつくったとき', gist: 'なぜ竹だったのか。最初の一本ができるまで。',
-      body: ['ここに本人の話が入ります。いつ頃のことか、どこの海か、そのとき何を考えていたか。聞いたときの言い回しを、なるべくそのまま残します。'] },
-    { title: 'いちばん大きかった魚', gist: '記録の一匹を突いた日のこと。', body: ['ここに二つ目の話が入ります。'] },
-    { title: '獲れなかった日', gist: '海に入っても、何も突けずに上がった日の話。', body: ['ここに三つ目の話が入ります。'] },
+    { title: 'はじめて竹で銛をつくったとき', body: ['ここに本人の話が入ります。聞いたときの言い回しを、なるべくそのまま残します。'] },
+    { title: 'いちばん大きかった魚', body: ['ここに二つ目の話が入ります。'] },
+    { title: '獲れなかった日', body: ['ここに三つ目の話が入ります。'] },
   ];
-  // ---- アトリエの写真。[ファイル, 説明, 横÷縦の比] ----
-  const ATELIER = [
-    ['img/hero-wall.jpg', '居間の壁。波の模様に沿って銃が並ぶ。', 1.33],
-    ['img/rack.jpg', '作業部屋。壁一面に銃を掛けている。', 1.7],
-    ['img/guns-close.jpg', '窓辺の銃架。竹の銃身に、木を削ったグリップ。', 1.02],
-    ['img/tips.jpg', 'ウミガメの下に並ぶ銛。', 2.4],
-    ['img/hero-bamboo.jpg', '軒下の竹置き場。', 1.6],
-    ['img/shaft.jpg', '仕上がった柄と、貼り合わせる前の竹ひご。', .72],
+  // ---- アトリエの写真。[ファイル, 説明]。3枚で一組（1枚目が横いっぱい、あとの2枚は半分ずつ） ----
+  const PHOTOS = [
+    ['img/guns.jpg', '窓辺の銃架。'],
+    ['img/bamboo.jpg', '軒下に寝かせた竹。'],
+    ['img/shaft.jpg', '仕上がった柄と、貼り合わせる前の竹ひご。'],
+    ['img/turtle.jpg', 'ウミガメの剥製と、その下の銛。'],
   ];
 
   const $ = id => document.getElementById(id);
@@ -677,111 +292,91 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   // 外へのリンクは http / https だけ通す
   const safe = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---------------- 表紙の写真を、ゆっくり入れ替える ----------------
-  const slides = [...document.querySelectorAll('.stage figure')];
-  let cur = 0, timer = 0;
-  const startSlides = () => {
-    if (still || timer) return;
-    timer = setInterval(() => {
-      if (scrollY > innerHeight || document.hidden) return;
-      slides[cur].classList.remove('on');
-      cur = (cur + 1) % slides.length;
-      slides[cur].classList.add('on');
-    }, 6500);
-  };
+  // 表紙の写真を、ゆっくり入れ替える
+  const slides = [...document.querySelectorAll('.hero img')];
+  let cur = 0;
+  if (!still) setInterval(() => {
+    slides[cur].classList.remove('on');
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add('on');
+  }, 7000);
 
-  // ---------------- 最初の一回だけ、ロゴの画面を見せてから幕を上げる ----------------
-  // 同じタブで開き直したときは、待たせずにすぐ表紙を出す
+  // ロゴの画面。同じタブで開き直したときは出さない
   const op = $('opening');
   let seen = false;
   try { seen = sessionStorage.getItem('opening') === '1'; sessionStorage.setItem('opening', '1'); } catch {}
   let lifted = false;
-  const show = () => { document.body.classList.remove('wait'); document.body.classList.add('ready'); startSlides(); };
   const lift = () => {
     if (lifted) return; lifted = true;
+    document.body.classList.remove('wait');
     op.classList.add('lift');
-    setTimeout(show, still ? 0 : 350);
-    setTimeout(() => op.classList.add('gone'), 1800);
+    setTimeout(() => op.classList.add('gone'), 1300);
   };
-  if (seen) { lifted = true; op.classList.add('gone'); requestAnimationFrame(show); }
+  if (seen) { lift(); op.classList.add('gone'); }
   else {
-    setTimeout(lift, still ? 1200 : 3050);
-    // 待ちきれない人は、押すかスクロールで先へ（ロゴが出る前の誤操作では飛ばさない）
+    setTimeout(lift, 2400);
+    // 待ちきれない人は、押すかスクロールで先へ
     ['click', 'wheel', 'touchmove', 'keydown'].forEach(t =>
       addEventListener(t, () => { if (performance.now() > 900) lift(); }, { passive: true }));
   }
 
-  // ---------------- 中身を並べる ----------------
-  $('strip').innerHTML = ATELIER.map(([src, cap, r]) => '<figure style="--r:' + (+r || 1.4) + '"><button type="button" aria-label="' + esc(cap) + ' 大きく表示"><img src="' + esc(src) +
-    '" alt="" loading="lazy"></button><figcaption>' + esc(cap) + '</figcaption></figure>').join('');
+  $('photos').innerHTML = PHOTOS.map(([src, cap], i) =>
+    '<figure class="fade' + (i % 3 ? '' : ' w') + '"><img src="' + esc(src) + '" alt="' + esc(cap) + '"><figcaption>' + esc(cap) + '</figcaption></figure>').join('');
 
-  const kan = n => { const d = '〇一二三四五六七八九'; return n < 10 ? d[n] : (n < 20 ? '' : d[Math.floor(n / 10)]) + '十' + (n % 10 ? d[n % 10] : ''); };
-  $('stories-list').innerHTML = STORIES.map((st, i) =>
-    '<li class="fade"><details class="story"><summary><span class="no">第' + kan(i + 1) + '話</span><h3>' + esc(st.title) +
-    '</h3><span class="open" aria-hidden="true"></span><span class="gist">' + esc(st.gist) + '</span></summary><div class="body">' +
-    st.body.map(t => '<p>' + esc(t) + '</p>').join('') + '</div></details></li>').join('');
+  $('stories-list').innerHTML = STORIES.map(st =>
+    '<li><details><summary>' + esc(st.title) + '</summary><div class="b">' + st.body.map(t => '<p>' + esc(t) + '</p>').join('') + '</div></details></li>').join('');
 
-  // ---- YouTube：まず写真を見せて、押したらその場で再生する ----
-  const player = $('player'), vids = $('vids');
+  // YouTube：まず写真を見せて、押したらその場で再生する
+  const player = $('player'), vids = $('vids'), V = SNS.youtubeVideos;
   const watch = id => 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
-  const embed = src => { player.innerHTML = '<iframe src="' + esc(src) + '" title="YouTube 竹銛ライダー" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'; };
-  const playVideo = v => embed('https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?rel=0&autoplay=1');
-  const poster = v => {
-    const inner = '<img alt=""><span class="cap"><i class="play"></i>' + esc(v.title) + '</span>';
-    player.innerHTML = framed ? '<a href="' + esc(watch(v.id)) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<button type="button" aria-label="再生：' + esc(v.title) + '">' + inner + '</button>';
+  const play = v => {
+    player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?rel=0&autoplay=1" title="' + esc(v.title) +
+      '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  };
+  // プレビュー画面では埋め込みが止められるので、YouTubeを開く
+  const item = (v, inner, attr = '') => framed
+    ? '<a href="' + esc(watch(v.id)) + '" target="_blank" rel="noopener">' + inner + '</a>'
+    : '<button type="button"' + attr + '>' + inner + '</button>';
+  if (V.length) {
+    player.innerHTML = item(V[0], '<img alt=""><span>再生する</span>', ' aria-label="再生する：' + esc(V[0].title) + '"');
     // 大きいサムネイルが無い動画は、小さいもの → アトリエの写真の順に代える
     const im = player.querySelector('img');
-    const tries = ['maxresdefault', 'hqdefault'].map(q => 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/' + q + '.jpg').concat('img/turtle.jpg');
+    const tries = ['maxresdefault', 'hqdefault'].map(q => 'https://i.ytimg.com/vi/' + encodeURIComponent(V[0].id) + '/' + q + '.jpg').concat('img/turtle.jpg');
     const next = () => { const s = tries.shift(); if (s) im.src = s; };
     im.onerror = next;
     im.onload = () => { if (im.naturalWidth <= 120) next(); };
     next();
-    const b = player.querySelector('button');
-    if (b) b.onclick = () => playVideo(v);
-  };
-  const V = SNS.youtubeVideos, notes = [];
-  if (SNS.youtubeChannelId && !framed) embed('https://www.youtube-nocookie.com/embed/videoseries?list=' + encodeURIComponent('UU' + SNS.youtubeChannelId.slice(2)));
-  else if (V.length) poster(V[0]);
-  if (framed) {
-    vids.innerHTML = V.map(v => '<li><a href="' + esc(watch(v.id)) + '" target="_blank" rel="noopener">' + esc(v.title) + '</a></li>').join('');
-  } else {
-    vids.innerHTML = V.map((v, i) => '<li><button type="button" data-i="' + i + '"' + (i || SNS.youtubeChannelId ? '' : ' class="on"') + '>' + esc(v.title) + '</button></li>').join('');
-    vids.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      vids.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-      playVideo(V[+b.dataset.i]);
-    });
+    if (!framed) player.querySelector('button').onclick = () => play(V[0]);
   }
-  if (!SNS.youtubeChannelId) notes.push('ここに並べた3本は、仮に選んだ動画です。');
-  $('yt-note').textContent = notes.join(' ');
+  vids.innerHTML = V.map((v, i) => '<li>' + item(v, esc(v.title), ' data-i="' + i + '"' + (i ? '' : ' class="on"')) + '</li>').join('');
+  vids.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    vids.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    play(V[+b.dataset.i]);
+  });
+  $('yt-note').textContent = 'ここに並べた3本は、仮に選んだ動画です。';
 
-  // ---- 外へのリンク ----
-  // Facebookはグループの埋め込みを用意していないので、入口を置く
-  const fbUrl = safe(SNS.facebookGroup) || 'https://www.facebook.com/search/groups/?q=' + encodeURIComponent(SNS.facebookGroupName);
-  const ytUrl = safe(SNS.youtubeChannel) || 'https://www.youtube.com/results?search_query=' + encodeURIComponent('竹銛');
+  // 外へのリンク
   const igUser = (SNS.instagramUser || '').replace(/[^A-Za-z0-9._]/g, '');
   const igUrl = 'https://www.instagram.com/' + igUser + '/';
-  ['ft-fb', 'ab-fb'].forEach(i => { $(i).href = fbUrl; });
-  ['yt-ch', 'ft-yt', 'm-yt'].forEach(i => { $(i).href = ytUrl; });
-  ['ig-follow', 'ft-ig', 'm-ig', 'c-ig', 'c-handle'].forEach(i => { $(i).href = igUrl; });
-  ['ig-handle', 'm-ig-handle', 'c-handle'].forEach(i => { $(i).textContent = '@' + igUser; });
+  ['ab-fb', 'ft-fb'].forEach(i => { $(i).href = safe(SNS.facebookGroup); });
+  ['yt-ch', 'ft-yt', 'm-yt'].forEach(i => { $(i).href = safe(SNS.youtubeChannel); });
+  ['ft-ig', 'm-ig', 'c-handle'].forEach(i => { $(i).href = igUrl; });
+  $('c-handle').textContent = '@' + igUser;
   $('c-dm').href = 'https://ig.me/m/' + igUser;
 
-  // ---- Instagram ----
+  // Instagram
   const igFeed = $('ig-feed');
   // 投稿のURLとして受け付けるのは instagram.com の /p/ /reel/ だけ
   const postCode = u => { const m = /^https:\/\/(www\.)?instagram\.com\/(p|reel)\/([A-Za-z0-9_-]+)/.exec(String(u)); return m ? m[2] + '/' + m[3] : ''; };
   const tiles = items => '<div class="ig-grid">' + items.map(it =>
-    '<a href="' + esc(it.href) + '" target="_blank" rel="noopener">' + (it.tag ? '<span class="tag">' + esc(it.tag) + '</span>' : '') +
-    '<img src="' + esc(it.img) + '" alt="' + esc(it.cap || 'Instagramの投稿') + '" loading="lazy">' + (it.cap ? '<span class="cap">' + esc(it.cap) + '</span>' : '') + '</a>').join('') + '</div>';
-  const igProfile = () => { igFeed.innerHTML = '<iframe class="ig-frame" src="' + esc(igUrl) + 'embed/" title="Instagram セニョール小島" loading="lazy"></iframe>'; };
+    '<a href="' + esc(it.href) + '" target="_blank" rel="noopener"><img src="' + esc(it.img) + '" alt="' + esc(it.cap || 'Instagramの投稿') + '" loading="lazy"></a>').join('') + '</div>';
+  const igProfile = () => { igFeed.innerHTML = '<iframe class="ig-frame" src="' + esc(igUrl) + 'embed/" title="セニョール小島のInstagram" loading="lazy"></iframe>'; };
   const codes = SNS.instagramPosts.map(postCode).filter(Boolean).slice(0, 6);
   if (framed) {
-    // プレビュー画面ではInstagramを読み込めないので、見た目の見本としてアトリエの写真を並べる
-    igFeed.innerHTML = tiles(['hero-wall', 'turtle', 'guns-close', 'rack'].map(n => ({ href: igUrl, img: 'img/' + n + '.jpg', tag: '見本' })));
+    igFeed.innerHTML = tiles(['wall', 'turtle', 'rack'].map(n => ({ href: igUrl, img: 'img/' + n + '.jpg' })));
     $('ig-note').hidden = false;
     $('ig-note').textContent = 'このプレビュー画面ではInstagramを読み込めないため、見本の写真を並べています。';
   } else if (safe(SNS.instagramFeed)) {
@@ -799,186 +394,25 @@
       '<iframe src="https://www.instagram.com/' + esc(c) + '/embed/" title="Instagramの投稿" loading="lazy"></iframe>').join('') + '</div>';
   } else igProfile();
 
-  // ---------------- 少しずつ現れる ----------------
-  const inObs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); inObs.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.fade,.ph,.idw').forEach(el => inObs.observe(el));
+  // 少しずつ現れる
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
 
-  // ---------------- 海 ----------------
-  // 画面のうしろに固定した一枚の海。uL=水面の高さ、uD=深さ（0は水面のすぐ下、1は底）
-  const sea = $('sea');
-  const gl = sea.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
-  let drawSea = null;
-  if (gl) {
-    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    const fs = `precision highp float;
-      uniform vec2 uR;uniform float uT,uL,uD,uS;
-      float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-        return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-      // 水面から差しこむ光の筋
-      float ray(vec2 q,float a,float b,float s){float c=q.x/(q.y+.001);
-        return clamp((.42+.18*sin(c*a+uT*s))+(.26+.22*cos(-c*b+uT*s*1.3)),0.,1.);}
-      // 漂う細かいもの
-      float dust(vec2 p,float k,float sp){p*=k;p.y+=uT*sp-uS*k*.55;p.x+=sin(uT*.13+p.y*.3)*.4;vec2 i=floor(p),f=fract(p)-.5;
-        float r=h(i);vec2 o=(vec2(h(i+7.1),h(i+3.7))-.5)*.7;float d=length(f-o);
-        return step(.8,r)*smoothstep(.055*r,.0,d)*(.5+.5*sin(uT*.6+r*40.));}
-      void main(){
-        vec2 u=gl_FragCoord.xy/uR;float ar=uR.x/uR.y;vec2 p=vec2(u.x*ar,u.y);
-        float w=.5+.5*smoothstep(0.,.25,uL);
-        float wave=(sin(p.x*3.1+uT*.9)*.011+sin(p.x*7.3-uT*1.3)*.005+(n(vec2(p.x*2.2-uT*.35,uT*.25))-.5)*.034)*w;
-        float d=uL+wave-u.y;                      // 水面からの深さ（画面の高さ=1）
-        float dd=clamp(max(d,0.)*.32+uD,0.,1.);
-        vec3 c=mix(vec3(.062,.215,.275),vec3(.027,.098,.142),smoothstep(0.,.42,dd));
-        c=mix(c,vec3(.018,.050,.074),smoothstep(.38,1.,dd));
-        vec2 q=vec2(p.x-ar*.30,1.55-u.y);
-        float r=ray(q,31.,19.,.42)*.55+ray(q+vec2(.15,0.),17.,43.,.27)*.45;
-        r=pow(r,2.2)*(.35+.65*n(vec2(q.x/q.y*5.,uT*.12)));
-        c+=vec3(.16,.36,.40)*r*smoothstep(-.15,1.05,u.y)*(1.-.82*smoothstep(0.,.8,uD));
-        c+=vec3(.55,.75,.78)*(dust(p,9.,.10)*.34+dust(p+3.3,17.,.07)*.22);
-        c*=1.-.30*pow(abs(u.x-.5)*2.,2.4);
-        // 水面のふち：光がたまる線と、そのすぐ下の明るい帯
-        float open=1.-smoothstep(.9,1.15,uL);
-        c+=vec3(.55,.80,.82)*exp(-max(d,0.)*150.)*.55*open;
-        c+=vec3(.10,.26,.29)*exp(-max(d,0.)*16.)*(.5+.6*n(vec2(p.x*9.+uT*.5,d*40.-uT)))*open;
-        float a=smoothstep(-.0015,.0015,d)*mix(.80,1.,max(smoothstep(0.,.30,d),smoothstep(.35,.95,uL)));
-        c+=(h(gl_FragCoord.xy+fract(uT))-.5)*.014;
-        gl_FragColor=vec4(max(c,0.)*a,a);
-      }`;
-    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-    const pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
-      gl.useProgram(pr);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p');
-      const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      const U = {}; ['uR', 'uT', 'uL', 'uD', 'uS'].forEach(k => { U[k] = gl.getUniformLocation(pr, k); });
-      drawSea = (t, lv, dp, s) => {
-        gl.viewport(0, 0, sea.width, sea.height);
-        gl.uniform2f(U.uR, sea.width, sea.height); gl.uniform1f(U.uT, t); gl.uniform1f(U.uL, lv); gl.uniform1f(U.uD, dp); gl.uniform1f(U.uS, s);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      };
-      sea.addEventListener('webglcontextlost', e => { e.preventDefault(); drawSea = null; document.body.classList.add('no-gl'); });
-    }
-  }
-  if (!drawSea) document.body.classList.add('no-gl');
+  // 表紙を過ぎたら、上のバーに地の色を敷く
+  new IntersectionObserver(([e]) => $('hd').classList.toggle('solid', !e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe($('top'));
 
-  // ---------------- スクロールに合わせた動き ----------------
-  // ひとことは一文字ずつに分けて、潜るほど灯っていく
-  const lead = $('lead');
-  lead.innerHTML = lead.innerHTML.split('<br>').map(l => [...l.trim()].map(c => '<span>' + esc(c) + '</span>').join('')).join('<br>');
-  const chars = [...lead.querySelectorAll('span')];
-  const dive = $('dive'), spear = $('spear'), sayEl = $('say'), stage = $('stage');
-  const at = $('atelier'), atScroll = $('at-scroll'), strip = $('strip');
-  const para = [...document.querySelectorAll('img[data-p]')];
-  const pinMq = matchMedia('(min-width:861px) and (min-height:521px) and (hover:hover)');
-  let vh = innerHeight, vw = innerWidth, over = 0, M = {};
-
-  const topOf = el => el.getBoundingClientRect().top + scrollY;
-  const measure = () => {
-    vh = innerHeight; vw = document.documentElement.clientWidth;
-    const pin = pinMq.matches && !still;
-    at.classList.toggle('pin', pin);
-    strip.style.transform = '';
-    over = pin ? Math.max(0, strip.scrollWidth - vw) : 0;
-    at.style.height = pin ? over + vh + 'px' : '';
-    M = { dive: topOf(dive), diveH: dive.offsetHeight, at: topOf(at), about: topOf($('about')), end: topOf($('contact')) };
-    // 光はぼんやりしたものなので、粗めに描いて引きのばす。水面のふちだけ崩れない程度に
-    const k = Math.min(1, 1100 / Math.max(vw, vh)) * (vw < 861 ? 1 : .9);
-    const w = Math.round(sea.clientWidth * k), h = Math.round(sea.clientHeight * k);
-    if (sea.width !== w || sea.height !== h) { sea.width = w; sea.height = h; }
-  };
-
-  let sy = scrollY, last = 0, dirty = true;
-  const frame = now => {
-    requestAnimationFrame(frame);
-    if (document.hidden) return;
-    const target = scrollY, moving = Math.abs(target - sy) > .3;
-    sy = still || Math.abs(target - sy) > vh * 3 ? target : sy + (target - sy) * .14;
-    // 止まっているあいだの海は、毎秒30回で十分
-    if (!moving && !dirty && now - last < 32) return;
-    last = now; dirty = false;
-
-    const lv = sy / vh * 1.12 + .055;
-    const dp = clamp((sy - M.dive) / Math.max(1, M.end - M.dive));
-    if (sy < M.end + vh * 1.2) {
-      if (drawSea) drawSea(still ? 8 : now / 1000, lv, dp, sy / vh);
-      else sea.style.setProperty('--lv', clamp(lv));
-    }
-    stage.style.visibility = lv > 1.15 ? 'hidden' : '';
-
-    // 銛が沈む
-    const p = clamp((sy - M.dive + vh * .35) / (M.diveH - vh * .65));
-    spear.style.transform = 'translateY(' + ((-1.1 + p * 2.18) * vh).toFixed(1) + 'px)';
-    const lit = clamp((p - .16) / .46) * (chars.length + 5);
-    chars.forEach((c, i) => { c.style.opacity = (.1 + .9 * clamp((lit - i) / 5)).toFixed(3); });
-    sayEl.style.opacity = clamp((p - .6) / .14).toFixed(3);
-
-    // 横に進むアトリエ
-    if (over) strip.style.transform = 'translate3d(' + (-clamp((sy - M.at) / over) * over).toFixed(1) + 'px,0,0)';
-
-    // 写真の中身をゆっくりずらす
-    if (!still) para.forEach(im => {
-      const b = im.parentNode.getBoundingClientRect();
-      if (b.bottom < -80 || b.top > vh + 80) return;
-      im.style.transform = 'translate3d(0,' + ((b.top + b.height / 2 - vh / 2) / (vh + b.height) * -b.height * .15).toFixed(1) + 'px,0)';
-    });
-  };
-  const remeasure = () => { measure(); dirty = true; };
-  measure();
-  new ResizeObserver(remeasure).observe(document.querySelector('main'));
-  addEventListener('resize', remeasure);
-  addEventListener('load', remeasure);
-  requestAnimationFrame(frame);
-
-  // キーボードで写真を送ったとき、横に進む帯もそこまで動かす
-  strip.addEventListener('focusin', e => {
-    if (!over || !e.target.matches(':focus-visible')) return;
-    atScroll.scrollLeft = 0; atScroll.parentNode.scrollLeft = 0;
-    const f = e.target.closest('figure');
-    scrollTo({ top: M.at + clamp(f.offsetLeft - vw * .2, 0, over), behavior: 'auto' });
-  });
-
-  // ---------------- 上のバーとメニュー ----------------
-  const hd = $('hd'), totop = $('totop');
-  new IntersectionObserver(([e]) => {
-    hd.classList.toggle('solid', !e.isIntersecting);
-  }, { rootMargin: '-88px 0px 0px 0px' }).observe($('top'));
-  // 潜る場面のあいだは画面を空けておき、読むところに入ってから出す。
-  // お問い合わせでは、スマホでDMのボタンに重なるので引っこめる
-  let past = false, asking = false;
-  const setTop = () => totop.classList.toggle('show', past && !asking);
-  new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; setTop(); }).observe(dive);
-  new IntersectionObserver(([e]) => { asking = e.isIntersecting; setTop(); }, { rootMargin: '-60% 0px -40% 0px' }).observe($('contact'));
-
-  const links = [...document.querySelectorAll('nav a')];
-  const navObs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.classList.toggle('now', a.getAttribute('href') === '#' + (e.target.id === 'atelier' ? 'members' : e.target.id)));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  ['top', 'about', 'members', 'atelier', 'stories', 'media', 'contact'].forEach(id => navObs.observe($(id)));
-
+  // スマホのメニュー
   const btn = $('menu-btn');
   const setMenu = open => {
     document.body.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open);
-    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    btn.textContent = open ? '閉じる' : 'メニュー';
   };
   btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
-  document.querySelectorAll('#drawer a,.logo,.hd-cta').forEach(a => a.addEventListener('click', () => setMenu(false)));
-
-  // ---------------- 写真の拡大 ----------------
-  const lb = $('lb');
-  strip.addEventListener('click', e => {
-    const f = e.target.closest('figure'); if (!f) return;
-    lb.querySelector('img').src = f.querySelector('img').src;
-    lb.querySelector('p').textContent = f.querySelector('figcaption').textContent;
-    lb.classList.add('open');
-  });
-  lb.addEventListener('click', () => lb.classList.remove('open'));
-  addEventListener('keydown', e => { if (e.key === 'Escape') { lb.classList.remove('open'); setMenu(false); } });
+  document.querySelectorAll('header a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 }
 </script>
 </body>
