@@ -250,7 +250,8 @@
   .player button,.player a{position:absolute;inset:0;width:100%;height:100%;display:block}
   .player img{width:100%;height:100%;object-fit:cover;filter:brightness(.8);transition:filter .7s,transform 1.8s var(--slow)}
   .player :hover>img{filter:brightness(1);transform:scale(1.025)}
-  .player .cap{position:absolute;left:clamp(18px,3vw,48px);right:18px;bottom:clamp(16px,2.6vw,42px);display:flex;align-items:center;gap:clamp(14px,1.8vw,28px);
+  .player :is(button,a)::before{content:"";position:absolute;inset:45% 0 0;z-index:1;background:linear-gradient(transparent,rgba(5,13,19,.82))}
+  .player .cap{z-index:2;position:absolute;left:clamp(18px,3vw,48px);right:18px;bottom:clamp(16px,2.6vw,42px);display:flex;align-items:center;gap:clamp(14px,1.8vw,28px);
     font:400 clamp(17px,2.2vw,34px)/1.4 var(--brush);color:#fff;letter-spacing:.04em;text-wrap:balance;text-shadow:0 0 22px #000}
   .player .play{flex:none;width:clamp(56px,6vw,92px);aspect-ratio:1/1;border-radius:50%;background:var(--yellow);display:grid;place-items:center;transition:transform .6s var(--slow)}
   .player .play::after{content:"";width:28%;aspect-ratio:.86/1;margin-left:7%;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
