@@ -137,8 +137,9 @@
   .vids :is(button,a):hover,.vids .on{color:var(--text)}
   .vids .on{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
   .ig{margin-top:80px}
-  #ig-feed{margin-top:20px;max-width:540px}
-  .ig-frame{display:block;width:100%;height:600px;border:0;background:#fff}
+  #ig-feed{margin-top:20px;max-width:540px;container-type:inline-size}
+  /* 名前の欄（147px）＋ 正方形3列×2段。これより高くすると、下に白い余白が出る */
+  .ig-frame{display:block;width:100%;height:390px;height:calc(147px + 66.6cqw);border:0;background:#fff}
   .ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   .ig-grid img{aspect-ratio:1/1;object-fit:cover}
   .ig-posts{display:grid;gap:16px}
@@ -449,6 +450,16 @@
   const tiles = items => '<div class="ig-grid">' + items.map(it =>
     '<a href="' + esc(it.href) + '" target="_blank" rel="noopener"><img src="' + esc(it.img) + '" alt="' + esc(it.cap || 'Instagramの投稿') + '" loading="lazy"></a>').join('') + '</div>';
   const igProfile = () => { igFeed.innerHTML = '<iframe class="ig-frame" src="' + esc(igUrl) + 'embed/" title="セニョール小島のInstagram" loading="lazy"></iframe>'; };
+  // 名前の欄が低くなる広い画面では、Instagramが知らせてくる中身の高さまで縮める（広げはしない）
+  addEventListener('message', e => {
+    const f = igFeed.querySelector('.ig-frame');
+    if (!f || e.source !== f.contentWindow || e.origin !== 'https://www.instagram.com') return;
+    try {
+      const m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+      const h = m.type === 'MEASURE' ? Number(m.details.height) : 0;
+      if (h > 200 && h < f.offsetHeight) f.style.height = h + 'px';
+    } catch {}
+  });
   const codes = SNS.instagramPosts.map(postCode).filter(Boolean).slice(0, 6);
   if (framed) {
     igFeed.innerHTML = tiles(['hero-wall', 'turtle', 'rack'].map(n => ({ href: igUrl, img: 'img/' + n + '.jpg' })));
