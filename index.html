@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 正式公開まで検索エンジンに載せない。公開するときはこの1行を消す -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#20374b">
+<meta name="theme-color" content="#1f6080">
 <title>竹銛世海</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Kaisei+Decol:wght@400;500&family=Italiana&display=swap" rel="stylesheet">
 <style>
-  /* 地は藍と弁柄の二色。境目の大きな曲線は、小島さんの居間の壁の波模様から取った。
+  /* 地は水の色。深い水と浅い水を交互に置き、境目は波を薄く重ねて透かす。曲線は、小島さんの居間の壁の波模様から取った。
      黄色はお問い合わせのボタンだけ。筆文字はロゴ・表紙・見出し・名前だけ */
   :root{
     color-scheme:dark;
-    --ai:#20374b;
-    --beni:#6b3323;
-    --text:#e9e6dd;
-    --sub:rgba(233,230,221,.72);
-    --line:rgba(233,230,221,.24);
+    --ai:#1f6080;
+    --asa:#d3e6e8;   /* 浅い水 */
+    --fuka:#164a66;  /* いちばん深い水 */
+    --text:#fbf9f3;
+    --sub:rgba(251,249,243,.84);
+    --line:rgba(251,249,243,.34);
     --yellow:#f0c33c;
     --brush:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif;
     --body:"Kaisei Decol","Hiragino Mincho ProN","Yu Mincho",serif;
@@ -61,7 +62,7 @@
 
   header{position:fixed;inset:0 0 auto;z-index:20;height:72px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;transition:background .4s}
   header.solid,.menu-open header{background:var(--ai)}
-  body:not(.menu-open) header.solid.on-beni{background:var(--beni)}
+  body:not(.menu-open) header.solid.on-fuka{background:var(--fuka)}
   .logo{font:400 23px/1 var(--brush);letter-spacing:.16em;text-decoration:none;white-space:nowrap}
   nav ul{display:flex;gap:34px}
   nav a{font-size:15px;text-decoration:none;white-space:nowrap}
@@ -79,7 +80,7 @@
     linear-gradient(to right,rgba(10,8,5,.5),rgba(10,8,5,0) 46%)}
   .hero h1{position:absolute;z-index:1;left:clamp(176px,14vw,270px);top:clamp(112px,17vh,190px);writing-mode:vertical-rl;white-space:nowrap;
     font:400 clamp(25px,min(3.3vw,5.6vh),58px)/1.95 var(--brush);letter-spacing:.2em;text-shadow:0 0 34px rgba(10,8,5,.65)}
-  .hero-en{position:absolute;z-index:1;right:clamp(24px,3.4vw,56px);bottom:clamp(44px,8vh,84px);text-align:right;font:400 clamp(50px,min(9.6vw,18vh),168px)/.88 "Italiana","Times New Roman",serif;letter-spacing:0;text-shadow:0 0 60px rgba(10,8,5,.45)}
+  .hero-en{position:absolute;z-index:1;right:clamp(24px,3.4vw,56px);bottom:calc(clamp(64px,11vw,190px)*1.3 + 1vh);text-align:right;font:400 clamp(50px,min(9.6vw,18vh),168px)/.88 "Italiana","Times New Roman",serif;letter-spacing:0;text-shadow:0 0 60px rgba(10,8,5,.45)}
   .hero h1 span,.hero-en span{display:block;clip-path:inset(0 0 100% 0);transition:clip-path 1.9s cubic-bezier(.6,0,.2,1)}
   .hero h1 span+span{margin-top:2.2em;transition-delay:.45s}
   .hero-en span{clip-path:inset(0 100% 0 0);transition-delay:.7s;padding:.05em 0}
@@ -87,12 +88,24 @@
   .ready .hero h1 span,.ready .hero-en span{clip-path:inset(0 -10% -10% -10%)}
 
   section{position:relative;padding:150px var(--side) 0}
-  .beni{background:var(--beni)}
   .ai{background:var(--ai)}
-  /* 波：次の段の色が、前の段へ大きくせり上がる */
+  .fuka{background:var(--fuka)}
+  .asa,body:not(.menu-open) header.solid.on-asa{--text:#12384c;--sub:rgba(18,56,76,.8);--line:rgba(18,56,76,.28);background:var(--asa);color:var(--text)}
+  /* 波：次の段の色が、前の段へ大きくせり上がる。ふちは水のように薄く重ね、下の写真が透ける */
   .wave{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(130px,27vw,520px);fill:var(--ai);pointer-events:none}
-  .beni>.wave{fill:var(--beni)}
+  .asa>.wave{fill:var(--asa)}
+  .fuka>.wave{fill:var(--fuka)}
+  .wave{z-index:2;overflow:visible}
+  .wave.flip{transform:scaleX(-1)}
+  /* 表紙の写真の足もとに、水がかかる */
+  .wave.low{height:clamp(64px,11vw,190px)}
+  .wave path:nth-child(1){opacity:.34;transform:translate(0,-92px)}
+  .wave path:nth-child(2){opacity:.45;transform:translate(0,-42px)}
   .row,.photos{position:relative;z-index:1}
+  /* 段のうしろに、アトリエの写真を水の色で薄く敷く。読んでいるあいだ写真は動かず、上の端は地の色へ溶かす */
+  .bg{position:absolute;inset:0;-webkit-mask:linear-gradient(transparent,#000 clamp(160px,20vw,340px));mask:linear-gradient(transparent,#000 clamp(160px,20vw,340px))}
+  .bg i{display:block;position:sticky;top:0;height:100vh;max-height:100%;background:center/cover no-repeat}
+  #contact .bg{-webkit-mask-image:linear-gradient(transparent,#000 45%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 45%,#000 60%,transparent)}
   .row{display:grid;grid-template-columns:clamp(190px,24vw,330px) minmax(0,1fr);column-gap:24px;align-items:start}
   h2{font:400 clamp(34px,3.2vw,46px)/1.35 var(--brush);letter-spacing:.08em;margin-top:-.2em}
   h3{font:500 19px/1.7 var(--body)}
@@ -108,16 +121,18 @@
   .photos figure:nth-child(2){grid-column:1/6;margin-top:-90px;z-index:1}
   .photos figure:nth-child(2) img{aspect-ratio:.86}
   .photos figure:nth-child(3){grid-column:7/12;margin-top:80px}
-  .photos figure:nth-child(3) img{aspect-ratio:1.2}
-  #about{padding-bottom:clamp(180px,31vw,600px)}
+  .photos figure:nth-child(3) img{aspect-ratio:1.08}
+  .photos figure:nth-child(3){display:flex;flex-direction:column-reverse;justify-content:flex-end}
+  .photos figure:nth-child(3) figcaption{margin:0 0 10px}
+  #about{padding-bottom:clamp(140px,25vw,480px)}
 
   .people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px clamp(32px,5vw,72px)}
   .people .role{line-height:1.6}
   .people h3{font:400 clamp(27px,2.5vw,36px)/1.45 var(--brush);letter-spacing:.05em;margin-bottom:14px;white-space:nowrap}
   .people a{display:inline-block;margin-top:14px}
-  #members{padding-top:60px;padding-bottom:clamp(160px,28vw,540px)}
-  #stories{padding-top:60px}
-  #media{padding-bottom:clamp(180px,31vw,600px)}
+  #members{padding-top:60px;padding-bottom:clamp(190px,33vw,620px)}
+  #stories{padding-top:60px;padding-bottom:clamp(180px,31vw,600px)}
+  #media{padding-top:60px;padding-bottom:clamp(180px,31vw,600px)}
   #contact{padding-top:40px;padding-bottom:140px}
 
   .stories{margin-top:32px}
@@ -131,11 +146,11 @@
   .stories .b{padding:0 0 28px;max-width:36em}
   .stories+.small{margin-top:16px}
 
-  .player{position:relative;aspect-ratio:16/9;margin-top:20px;background:#182836}
+  .player{position:relative;aspect-ratio:16/9;margin-top:20px;background:#1f4860}
   .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .player :is(button,a){position:absolute;inset:0;width:100%;height:100%}
   .player img{height:100%;object-fit:cover}
-  .player span{position:absolute;left:0;bottom:0;background:var(--ai);padding:8px 20px 0 0;font-size:15px;line-height:1.8}
+  .player span{position:absolute;left:0;bottom:0;background:var(--asa);padding:8px 20px 0 0;font-size:15px;line-height:1.8}
   .vids{margin:14px 0 20px}
   .vids :is(button,a){display:block;width:100%;padding:5px 0;line-height:1.8;color:var(--sub);text-decoration:none}
   .vids :is(button,a):hover,.vids .on{color:var(--text)}
@@ -152,7 +167,7 @@
   .dm{display:inline-block;margin-top:24px;padding:13px 40px;background:var(--yellow);color:#22261f;font-weight:500;text-decoration:none}
   .dm:hover{background:#fff}
 
-  footer{background:var(--beni);padding:36px var(--side) 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:24px 60px;flex-wrap:wrap;font-size:14px;line-height:2}
+  footer{background:var(--fuka);padding:36px var(--side) 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:24px 60px;flex-wrap:wrap;font-size:14px;line-height:2}
   footer .logo{line-height:28px}
   footer ul{display:flex;flex-wrap:wrap;gap:0 28px}
   footer .small{width:100%;font-size:13px}
@@ -169,11 +184,11 @@
     nav a{font-size:19px}
     .hero h1{left:auto;right:26px;top:104px;font-size:clamp(20px,min(7vw,3.9vh),38px)}
     .hero h1 span+span{margin-top:1.8em}
-    .hero-en{right:auto;left:20px;bottom:36px;text-align:left;font-size:clamp(46px,16.4vw,112px)}
+    .hero-en{right:auto;left:20px;bottom:92px;text-align:left;font-size:clamp(46px,16.4vw,112px)}
     .hero figure img{object-position:70% 50%}
     .hero::after{background:linear-gradient(to bottom,rgba(10,8,5,.5),rgba(10,8,5,0) 24%,rgba(10,8,5,0) 48%,rgba(10,8,5,.6)),linear-gradient(to left,rgba(10,8,5,.5),rgba(10,8,5,0) 60%)}
     section{padding-top:96px}
-    #members,#stories{padding-top:40px}
+    #members,#stories,#media{padding-top:40px}
     .row{display:block}
     h2{font-size:34px;margin-bottom:24px}
     .photos{column-gap:14px;padding-top:64px}
@@ -191,7 +206,9 @@
   /* 横に倒したスマホなど、背の低い画面 */
   @media (max-height:520px){
     .hero{min-height:0}
-    .hero h1{top:74px;font-size:min(5.6vh,22px)}
+    .hero h1{top:70px;font-size:min(5vh,22px)}
+    .wave.low{height:44px}
+    .hero-en{bottom:64px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -233,6 +250,8 @@
   </div>
 
   <section id="about" class="ai">
+    <div class="bg" aria-hidden="true"><i style="background-image:url(img/bg-bamboo.jpg)"></i></div>
+    <svg class="wave low" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 412V240C130 214 280 268 450 270C610 272 720 214 840 146C950 84 1060 96 1170 48C1280 0 1350 36 1440 26V412Z"/><path d="M0 362V190C140 246 260 288 430 280C600 272 690 160 800 104C920 44 1040 92 1150 58C1270 20 1350 -2 1440 14V362Z"/><path d="M0 320V206C120 236 236 306 420 296C640 284 700 186 806 118C912 50 1010 74 1120 60C1236 45 1330 12 1440 4V320Z"/></svg>
     <div class="row fade">
       <h2>竹銛とは</h2>
       <div class="txt">
@@ -244,8 +263,9 @@
     <div class="photos" id="photos"></div>
   </section>
 
-  <section id="members" class="beni">
-    <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320V292C150 300 300 296 430 262C560 228 604 158 720 122C822 90 906 118 1010 92C1140 60 1236 -6 1440 6V320Z"/></svg>
+  <section id="members" class="asa">
+    <div class="bg" aria-hidden="true"><i style="background-image:url(img/bg-wall.jpg)"></i></div>
+    <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 412V262C190 306 330 286 470 226C606 168 690 176 804 138C930 96 1050 40 1180 44C1290 48 1370 22 1440 34V412Z"/><path d="M0 362V300C130 280 270 300 400 250C540 196 640 128 760 112C880 96 960 128 1080 84C1210 38 1320 26 1440 -8V362Z"/><path d="M0 320V292C150 300 300 296 430 262C560 228 604 158 720 122C822 90 906 118 1010 92C1140 60 1236 -6 1440 6V320Z"/></svg>
     <div class="row fade">
       <h2>メンバー</h2>
       <div class="people">
@@ -266,7 +286,8 @@
   </section>
 
   <section id="stories" class="ai">
-    <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320V10C110 -4 214 18 300 74C392 134 470 168 610 166C742 164 806 150 900 196C1000 246 1130 300 1440 288V320Z"/></svg>
+    <div class="bg" aria-hidden="true"><i style="background-image:url(img/bg-turtle.jpg)"></i></div>
+    <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 412V44C130 40 240 -2 350 50C460 102 560 176 700 150C830 126 900 176 1000 226C1110 280 1270 262 1440 300V412Z"/><path d="M0 362V-6C120 14 200 52 330 92C450 130 520 144 650 176C770 206 850 150 960 206C1070 262 1210 290 1440 274V362Z"/><path d="M0 320V10C110 -4 214 18 300 74C392 134 470 168 610 166C742 164 806 150 900 196C1000 246 1130 300 1440 288V320Z"/></svg>
     <div class="row fade">
       <h2>海の話</h2>
       <div>
@@ -277,7 +298,9 @@
     </div>
   </section>
 
-  <section id="media" class="ai">
+  <section id="media" class="asa">
+    <div class="bg" aria-hidden="true"><i style="background-image:url(img/bg-guns.jpg)"></i></div>
+    <svg class="wave flip" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 412V44C130 40 240 -2 350 50C460 102 560 176 700 150C830 126 900 176 1000 226C1110 280 1270 262 1440 300V412Z"/><path d="M0 362V-6C120 14 200 52 330 92C450 130 520 144 650 176C770 206 850 150 960 206C1070 262 1210 290 1440 274V362Z"/><path d="M0 320V10C110 -4 214 18 300 74C392 134 470 168 610 166C742 164 806 150 900 196C1000 246 1130 300 1440 288V320Z"/></svg>
     <div class="row fade">
       <h2>動画と写真</h2>
       <div>
@@ -295,8 +318,9 @@
     </div>
   </section>
 
-  <section id="contact" class="beni">
-    <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320V206C120 236 236 306 420 296C640 284 700 186 806 118C912 50 1010 74 1120 60C1236 45 1330 12 1440 4V320Z"/></svg>
+  <section id="contact" class="fuka">
+    <div class="bg" aria-hidden="true"><i style="background-image:url(img/bg-rack.jpg)"></i></div>
+    <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 412V240C130 214 280 268 450 270C610 272 720 214 840 146C950 84 1060 96 1170 48C1280 0 1350 36 1440 26V412Z"/><path d="M0 362V190C140 246 260 288 430 280C600 272 690 160 800 104C920 44 1040 92 1150 58C1270 20 1350 -2 1440 14V362Z"/><path d="M0 320V206C120 236 236 306 420 296C640 284 700 186 806 118C912 50 1010 74 1120 60C1236 45 1330 12 1440 4V320Z"/></svg>
     <div class="row fade">
       <h2>お問い合わせ</h2>
       <div>
@@ -468,13 +492,18 @@
   document.querySelectorAll('.fade').forEach(el => obs.observe(el));
 
   // 表紙を過ぎたら、上のバーに地の色を敷く
-  new IntersectionObserver(([e]) => $('hd').classList.toggle('solid', !e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe($('top'));
+  new IntersectionObserver(([e]) => $('hd').classList.toggle('solid', !e.isIntersecting), { rootMargin: '-76px 0px 0px 0px' }).observe($('top'));
 
   // バーの色も、いまいる段の色にそろえる
-  const secObs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) $('hd').classList.toggle('on-beni', e.target.classList.contains('beni'));
-  }), { rootMargin: '-40px 0px -95% 0px' });
-  document.querySelectorAll('main > *').forEach(el => secObs.observe(el));
+  const secs = [...document.querySelectorAll('main > *')];
+  let tick = false;
+  const paintBar = () => {
+    tick = false;
+    const now = secs.filter(el => el.getBoundingClientRect().top <= 76).pop();
+    ['asa', 'fuka'].forEach(c => $('hd').classList.toggle('on-' + c, !!now && now.classList.contains(c)));
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(paintBar); } }, { passive: true });
+  paintBar();
 
   // スマホのメニュー
   const btn = $('menu-btn');
